@@ -1,0 +1,3445 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Gli Insiemi con Oscar il Polpetto — Classe 1ª Primaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #eefaf7;
+      --bg-mid: #fffdf6;
+      --bg-bot: #eaf6fc;
+      --ink-dark: #1b2a41;
+      --ink-mid: #3a4f66;
+      --ink-soft: #5b7088;
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --accent-teal: #0ea5a4;
+      --accent-teal-dark: #0b7c7b;
+      --accent-coral: #ff6b7a;
+      --accent-coral-dark: #d94858;
+      --accent-violet: #7c5cff;
+      --accent-violet-dark: #5a38e0;
+      --accent-amber: #f59e0b;
+      --accent-amber-dark: #d97706;
+      --accent-green: #16a34a;
+      --accent-green-dark: #15803d;
+      --shadow-soft: 0 10px 28px rgba(27, 42, 65, 0.08);
+      --shadow-card: 0 14px 34px rgba(27, 42, 65, 0.10);
+      --radius-lg: 26px;
+      --radius-md: 20px;
+      --radius-pill: 999px;
+      --font-main: 'Lexend', 'Verdana', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* MODALITA STAMPATELLO MAIUSCOLO (BES/DSA Classe 1a) */
+    body.uppercase-mode,
+    body.uppercase-mode button,
+    body.uppercase-mode input,
+    body.uppercase-mode textarea {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* BOLLE DECORATIVE LEGGERE SULLO SFONDO */
+    .ambient-ocean {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ambient-bubble {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.85), rgba(160, 228, 232, 0.25) 60%, rgba(124, 92, 255, 0.08) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      animation: ambientFloat linear infinite;
+      opacity: 0.55;
+    }
+    @keyframes ambientFloat {
+      0% { transform: translateY(0) translateX(0) scale(0.95); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-115vh) translateX(26px) scale(1.08); opacity: 0; }
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* APP CONTAINER */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 18px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* BARRA SUPERIORE LIM-FRIENDLY */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(14, 165, 164, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--accent-teal-dark);
+      background: #e6f8f6;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(14, 165, 164, 0.25);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 0 #cbd5e1;
+      user-select: none;
+    }
+    .ctrl-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #cbd5e1;
+    }
+    .ctrl-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+    .ctrl-btn:focus-visible {
+      outline: 4px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+    .ctrl-btn.active {
+      background: #e8f8f5;
+      border-color: var(--accent-teal);
+      color: var(--accent-teal-dark);
+      box-shadow: 0 4px 0 #8ad9d6;
+    }
+    .ctrl-btn.btn-uppercase.active {
+      background: #fff4d6;
+      border-color: var(--accent-amber);
+      color: #92400e;
+      box-shadow: 0 4px 0 #f6c968;
+    }
+    .ctrl-btn.btn-restart {
+      background: #fff0f2;
+      border-color: #fda4af;
+      color: #be123c;
+      box-shadow: 0 4px 0 #fda4af;
+    }
+    .ctrl-btn.btn-restart:hover {
+      background: #ffe4e8;
+    }
+
+    .badge-aa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background: var(--accent-amber);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+    }
+
+    /* BARRA DI PROGRESSO STELLINE (VISIBILE IN GIOCO) */
+    .progress-bar-wrap {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .progress-bar-wrap.visible {
+      display: flex;
+    }
+    .level-pill {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-violet-dark);
+      background: #f1edff;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(124, 92, 255, 0.24);
+      white-space: nowrap;
+    }
+    .stars-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+    .star-slot {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, border-color 0.3s ease;
+    }
+    .star-slot svg {
+      width: 24px;
+      height: 24px;
+      fill: #cbd5e1;
+      transition: fill 0.3s ease, filter 0.3s ease;
+    }
+    .star-slot.current {
+      border-color: var(--accent-violet);
+      background: #f3efff;
+      transform: scale(1.12);
+    }
+    .star-slot.earned {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      animation: starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .star-slot.earned svg {
+      fill: url(#goldStarGrad);
+      filter: drop-shadow(0 2px 3px rgba(217, 119, 6, 0.4));
+    }
+    @keyframes starPop {
+      0% { transform: scale(0.6) rotate(-25deg); }
+      60% { transform: scale(1.32) rotate(12deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* GESTIONE SCHERMATE */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      animation: screenFade 0.35s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       OSCAR IL POLPETTO MATEMATICO — ANIMAZIONI 3D REATTIVE
+       ============================================================ */
+    .oscar-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .oscar-stage.large {
+      width: 245px;
+      height: 245px;
+    }
+    .oscar-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(105, 58, 152, 0.18));
+    }
+
+    /* Ombra morbida sotto Oscar */
+    .oscar-shadow {
+      transform-origin: 140px 258px;
+      animation: oscarShadowIdle 3.6s ease-in-out infinite;
+    }
+    @keyframes oscarShadowIdle {
+      0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.24; }
+      50% { transform: scaleX(0.84) scaleY(0.85); opacity: 0.14; }
+    }
+
+    /* Corpo fluttuante (Idle) */
+    .oscar-body-float {
+      transform-origin: 140px 145px;
+      animation: oscarFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes oscarFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-11px) rotate(1.2deg); }
+    }
+
+    /* Cappellino con leggero rimbalzo ritardato */
+    .oscar-hat {
+      transform-origin: 140px 64px;
+      animation: hatBob 3.6s ease-in-out infinite;
+    }
+    @keyframes hatBob {
+      0%, 100% { transform: rotate(-6deg) translateY(0px); }
+      50% { transform: rotate(-3deg) translateY(-2.5px); }
+    }
+
+    /* Palpebre che sbattono ogni pochi secondi */
+    .oscar-eyelid {
+      transform-box: fill-box;
+      transform-origin: center top;
+      transform: scaleY(0);
+      animation: oscarBlink 4.6s ease-in-out infinite;
+    }
+    @keyframes oscarBlink {
+      0%, 44%, 49%, 100% { transform: scaleY(0); }
+      46.5% { transform: scaleY(1.05); }
+    }
+
+    /* 8 Tentacoli con ondeggiamento sinusoidale sfalsato */
+    .tentacle {
+      transition: transform 0.28s ease;
+    }
+    .t-b1 { transform-origin: 96px 176px; animation: tentWaveA 3.1s ease-in-out infinite 0s; }
+    .t-b2 { transform-origin: 118px 184px; animation: tentWaveB 3.5s ease-in-out infinite -0.7s; }
+    .t-b3 { transform-origin: 162px 184px; animation: tentWaveA 3.3s ease-in-out infinite -1.4s; }
+    .t-b4 { transform-origin: 184px 176px; animation: tentWaveB 2.9s ease-in-out infinite -2.1s; }
+
+    .t-f1 { transform-origin: 86px 172px; animation: tentWaveC 3.2s ease-in-out infinite -0.35s; }
+    .t-f2 { transform-origin: 115px 188px; animation: tentWaveD 2.8s ease-in-out infinite -1.1s; }
+    .t-f3 { transform-origin: 165px 188px; animation: tentWaveC 3.0s ease-in-out infinite -1.85s; }
+    .t-f4 { transform-origin: 194px 172px; animation: tentWaveD 3.4s ease-in-out infinite -2.45s; }
+
+    @keyframes tentWaveA {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes tentWaveB {
+      0%, 100% { transform: rotate(6deg); }
+      50% { transform: rotate(-7deg); }
+    }
+    @keyframes tentWaveC {
+      0%, 100% { transform: rotate(-7deg) translateY(0px); }
+      50% { transform: rotate(9deg) translateY(-3px); }
+    }
+    @keyframes tentWaveD {
+      0%, 100% { transform: rotate(8deg) translateY(0px); }
+      50% { transform: rotate(-8deg) translateY(-2px); }
+    }
+
+    /* Stati bocca e occhi */
+    .oscar-mouth-talk,
+    .oscar-mouth-happy,
+    .oscar-mouth-encourage,
+    .oscar-eyes-happy,
+    .oscar-joy-bubbles {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* STATO: PARLA (talking) */
+    .oscar-stage.is-talking .oscar-mouth-idle { opacity: 0; }
+    .oscar-stage.is-talking .oscar-mouth-talk {
+      opacity: 1;
+      transform-origin: 140px 156px;
+      animation: mouthTalk 0.32s ease-in-out infinite alternate;
+    }
+    .oscar-stage.is-talking .t-f4 {
+      animation: tentPointRight 0.55s ease-in-out infinite alternate !important;
+    }
+    .oscar-stage.is-talking .t-f1 {
+      animation: tentPointLeft 0.65s ease-in-out infinite alternate !important;
+    }
+    @keyframes mouthTalk {
+      0% { transform: scaleY(0.55) scaleX(0.95); }
+      100% { transform: scaleY(1.18) scaleX(1.06); }
+    }
+    @keyframes tentPointRight {
+      0% { transform: rotate(-22deg) translateY(-4px); }
+      100% { transform: rotate(-38deg) translateY(-10px); }
+    }
+    @keyframes tentPointLeft {
+      0% { transform: rotate(18deg) translateY(-2px); }
+      100% { transform: rotate(30deg) translateY(-7px); }
+    }
+
+    /* STATO: RISPOSTA ESATTA (happy / celebrate) */
+    .oscar-stage.is-happy .oscar-body-float {
+      animation: oscarJumpJoy 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) infinite !important;
+    }
+    .oscar-stage.is-happy .oscar-mouth-idle,
+    .oscar-stage.is-happy .oscar-mouth-talk,
+    .oscar-stage.is-happy .oscar-eyes-normal {
+      opacity: 0;
+    }
+    .oscar-stage.is-happy .oscar-mouth-happy,
+    .oscar-stage.is-happy .oscar-eyes-happy {
+      opacity: 1;
+    }
+    .oscar-stage.is-happy .t-f1,
+    .oscar-stage.is-happy .t-b1 {
+      animation: cheerLeft 0.45s ease-in-out infinite alternate !important;
+    }
+    .oscar-stage.is-happy .t-f4,
+    .oscar-stage.is-happy .t-b4 {
+      animation: cheerRight 0.45s ease-in-out infinite alternate !important;
+    }
+    .oscar-stage.is-happy .t-f2,
+    .oscar-stage.is-happy .t-b2 {
+      animation: cheerMidL 0.48s ease-in-out infinite alternate !important;
+    }
+    .oscar-stage.is-happy .t-f3,
+    .oscar-stage.is-happy .t-b3 {
+      animation: cheerMidR 0.48s ease-in-out infinite alternate !important;
+    }
+    .oscar-stage.is-happy .oscar-joy-bubbles {
+      opacity: 1;
+    }
+    .oscar-stage.is-happy .joy-b {
+      animation: joyBubbleRise 1.3s ease-out infinite;
+    }
+    .oscar-stage.is-happy .joy-b2 { animation-delay: 0.25s; }
+    .oscar-stage.is-happy .joy-b3 { animation-delay: 0.5s; }
+    .oscar-stage.is-happy .joy-b4 { animation-delay: 0.72s; }
+    .oscar-stage.is-happy .joy-b5 { animation-delay: 0.95s; }
+
+    @keyframes oscarJumpJoy {
+      0%, 100% { transform: translateY(0px) scale(1, 1); }
+      30% { transform: translateY(4px) scale(1.06, 0.94); }
+      65% { transform: translateY(-22px) scale(0.97, 1.05); }
+    }
+    @keyframes cheerLeft {
+      0% { transform: rotate(28deg); }
+      100% { transform: rotate(52deg) translateY(-8px); }
+    }
+    @keyframes cheerRight {
+      0% { transform: rotate(-28deg); }
+      100% { transform: rotate(-52deg) translateY(-8px); }
+    }
+    @keyframes cheerMidL {
+      0% { transform: rotate(14deg); }
+      100% { transform: rotate(30deg) translateY(-5px); }
+    }
+    @keyframes cheerMidR {
+      0% { transform: rotate(-14deg); }
+      100% { transform: rotate(-30deg) translateY(-5px); }
+    }
+    @keyframes joyBubbleRise {
+      0% { transform: translateY(25px) scale(0.5); opacity: 0; }
+      25% { opacity: 0.95; }
+      100% { transform: translateY(-75px) scale(1.2); opacity: 0; }
+    }
+
+    /* STATO: RISPOSTA ERRATA / INCORAGGIAMENTO (encourage) */
+    .oscar-stage.is-encourage .oscar-body-float {
+      animation: oscarTiltEncourage 2.2s ease-in-out infinite !important;
+    }
+    .oscar-stage.is-encourage .oscar-mouth-idle,
+    .oscar-stage.is-encourage .oscar-mouth-talk {
+      opacity: 0;
+    }
+    .oscar-stage.is-encourage .oscar-mouth-encourage {
+      opacity: 1;
+    }
+    .oscar-stage.is-encourage .tentacle {
+      animation-duration: 5.2s !important;
+    }
+    @keyframes oscarTiltEncourage {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50% { transform: translateY(-5px) rotate(-4deg); }
+    }
+
+    /* ============================================================
+       SCHERMATA INIZIALE
+       ============================================================ */
+    .start-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      background: var(--card-bg);
+      border: 3px solid rgba(14, 165, 164, 0.22);
+      border-radius: 32px;
+      padding: 24px 30px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 8px;
+      background: #fff3d6;
+      color: #9a3412;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #fcd34d;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+    .hero-title span {
+      color: var(--accent-violet);
+    }
+    .hero-speech {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f0fdfa;
+      border: 2.5px solid #99f6e4;
+      border-radius: 22px;
+      padding: 12px 16px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    /* PULSANTE ALTOPARLANTE GRANDE */
+    .speak-btn {
+      flex-shrink: 0;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-teal);
+      background: linear-gradient(145deg, #2dd4bf, #0ea5a4);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--accent-teal-dark), 0 8px 16px rgba(14, 165, 164, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .speak-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+    }
+    .speak-btn:active {
+      transform: scale(0.96) translateY(2px);
+      box-shadow: 0 2px 0 var(--accent-teal-dark);
+    }
+    .speak-btn:focus-visible {
+      outline: 4px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+    .speak-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+    .speak-btn.speaking {
+      animation: pulseSpeak 0.8s ease-in-out infinite;
+    }
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 5px 0 var(--accent-teal-dark), 0 0 0 0 rgba(14, 165, 164, 0.55); }
+      50% { box-shadow: 0 5px 0 var(--accent-teal-dark), 0 0 0 14px rgba(14, 165, 164, 0); }
+    }
+
+    /* 4 CARD CONCETTI VISIVI */
+    .concepts-heading {
+      text-align: center;
+      margin: 2px 0 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-mid);
+    }
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .concept-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 16px 14px;
+      border: 3px solid transparent;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: var(--font-main);
+      color: var(--ink-dark);
+    }
+    .concept-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 28px rgba(27, 42, 65, 0.12);
+    }
+    .concept-card:focus-visible {
+      outline: 4px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+    .concept-card.c-uguale { border-color: #7dd3fc; background: linear-gradient(180deg, #ffffff, #f0f9ff); }
+    .concept-card.c-equipotente { border-color: #c4b5fd; background: linear-gradient(180deg, #ffffff, #f5f3ff); }
+    .concept-card.c-piu { border-color: #86efac; background: linear-gradient(180deg, #ffffff, #f0fdf4); }
+    .concept-card.c-meno { border-color: #fda4af; background: linear-gradient(180deg, #ffffff, #fff1f2); }
+
+    .concept-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+    .c-uguale .concept-title { background: #e0f2fe; color: #0369a1; }
+    .c-equipotente .concept-title { background: #ede9fe; color: #6d28d9; }
+    .c-piu .concept-title { background: #dcfce7; color: #15803d; }
+    .c-meno .concept-title { background: #ffe4e6; color: #be123c; }
+
+    .mini-venn-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .mini-bubble {
+      width: 82px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(186, 230, 253, 0.35));
+      border: 2.5px solid #38bdf8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      align-content: center;
+      gap: 2px;
+      padding: 6px;
+      box-shadow: inset 0 3px 6px rgba(255, 255, 255, 0.9), 0 4px 10px rgba(14, 165, 164, 0.12);
+    }
+    .mini-bubble.b-alt {
+      border-color: #8b5cf6;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(221, 214, 254, 0.38));
+    }
+    .mini-bubble svg {
+      width: 22px;
+      height: 22px;
+    }
+    .mini-symbol {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--ink-mid);
+    }
+    .concept-desc {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.4;
+      color: var(--ink-mid);
+      font-weight: 500;
+    }
+    .concept-listen-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-teal-dark);
+      opacity: 0.85;
+    }
+
+    /* PULSANTE PRINCIPALE GIOCA */
+    .cta-center {
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+    .btn-primary-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 280px;
+      min-height: 74px;
+      padding: 16px 42px;
+      border-radius: var(--radius-pill);
+      border: 3px solid #ffffff;
+      background: linear-gradient(135deg, #ff7a8a 0%, #ff5c77 52%, #7c5cff 100%);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 9px 0 #5b32b8, 0 18px 34px rgba(124, 92, 255, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary-big:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 0 #5b32b8, 0 22px 38px rgba(124, 92, 255, 0.38);
+    }
+    .btn-primary-big:active {
+      transform: translateY(4px) scale(0.99);
+      box-shadow: 0 4px 0 #5b32b8;
+    }
+    .btn-primary-big:focus-visible {
+      outline: 5px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    /* ============================================================
+       SCHERMATA DI GIOCO
+       ============================================================ */
+    .oscar-dialogue-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--card-bg);
+      border: 3px solid rgba(124, 92, 255, 0.20);
+      border-radius: 26px;
+      padding: 8px 18px 8px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+    .oscar-dialogue-row .oscar-stage {
+      width: 126px;
+      height: 126px;
+      margin: -4px 0;
+    }
+
+    .speech-bubble-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      background: #f5fcfb;
+      border: 2.5px solid #99f6e4;
+      border-radius: 24px;
+      padding: 16px 20px;
+    }
+    .speech-bubble-wrap::before {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background: #f5fcfb;
+      border-left: 2.5px solid #99f6e4;
+      border-bottom: 2.5px solid #99f6e4;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .speech-bubble-wrap.state-success {
+      background: #f0fdf4;
+      border-color: #4ade80;
+    }
+    .speech-bubble-wrap.state-success::before {
+      background: #f0fdf4;
+      border-color: #4ade80;
+    }
+    .speech-bubble-wrap.state-encourage {
+      background: #fffbeb;
+      border-color: #fbbf24;
+    }
+    .speech-bubble-wrap.state-encourage::before {
+      background: #fffbeb;
+      border-color: #fbbf24;
+    }
+
+    .speech-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .concept-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: var(--radius-pill);
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+    .prompt-text {
+      margin: 0;
+      font-size: clamp(1.18rem, 2.2vw, 1.52rem);
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.38;
+    }
+    .feedback-subtext {
+      margin: 2px 0 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--accent-teal-dark);
+      min-height: 1.3em;
+    }
+    .feedback-subtext.is-encourage {
+      color: #b45309;
+    }
+    .feedback-subtext.is-success {
+      color: #15803d;
+    }
+
+    /* AREA DIAGRAMMI DI EULERO-VENN + LAYER FILI MAGICI */
+    .playfield-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 6px 8px;
+    }
+
+    #magic-strings-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 12;
+      overflow: visible;
+    }
+
+    /* Bolla di riferimento di Oscar (solo per livelli "equipotent-oscar") */
+    .oscar-ref-container {
+      display: none;
+      justify-content: center;
+      width: 100%;
+    }
+    .oscar-ref-container.visible {
+      display: flex;
+    }
+
+    .sets-stage {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(24px, 5vw, 66px);
+      width: 100%;
+      position: relative;
+    }
+
+    /* BOLLA MARINA 3D DI EULERO-VENN */
+    .venn-bubble {
+      position: relative;
+      flex: 1;
+      max-width: 470px;
+      min-height: 268px;
+      border-radius: 52% 48% 50% 50% / 46% 48% 52% 54%;
+      padding: 40px 30px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 26%, rgba(165, 243, 252, 0.26) 68%, rgba(14, 165, 164, 0.16) 100%);
+      border: 4.5px solid #0ea5a4;
+      box-shadow:
+        inset 0 12px 24px rgba(255, 255, 255, 0.95),
+        inset 0 -14px 26px rgba(14, 165, 164, 0.16),
+        0 18px 34px rgba(14, 165, 164, 0.14);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .venn-bubble.bubble-b {
+      background:
+        radial-gradient(circle at 26% 18%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 26%, rgba(221, 214, 254, 0.30) 68%, rgba(124, 92, 255, 0.16) 100%);
+      border-color: #7c5cff;
+      box-shadow:
+        inset 0 12px 24px rgba(255, 255, 255, 0.95),
+        inset 0 -14px 26px rgba(124, 92, 255, 0.15),
+        0 18px 34px rgba(124, 92, 255, 0.14);
+    }
+
+    .venn-bubble.bubble-oscar {
+      max-width: 440px;
+      min-height: 146px;
+      padding: 30px 24px 18px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.55) 38%, rgba(253, 164, 175, 0.26) 100%);
+      border-color: #ff6b7a;
+      box-shadow:
+        inset 0 10px 20px rgba(255, 255, 255, 0.95),
+        inset 0 -10px 20px rgba(255, 107, 122, 0.15),
+        0 14px 26px rgba(255, 107, 122, 0.15);
+    }
+
+    /* Riflesso lucido curvo sulla bolla */
+    .venn-bubble::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 16%;
+      width: 42%;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0));
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+
+    /* Interattività quando bisogna toccare la bolla */
+    .venn-bubble.clickable {
+      cursor: pointer;
+    }
+    .venn-bubble.clickable:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        inset 0 12px 24px rgba(255, 255, 255, 0.95),
+        0 24px 40px rgba(27, 42, 65, 0.16),
+        0 0 0 6px rgba(251, 191, 36, 0.32);
+    }
+    .venn-bubble.clickable:active {
+      transform: scale(0.98);
+    }
+    .venn-bubble.clickable:focus-visible {
+      outline: 5px solid var(--accent-amber);
+      outline-offset: 4px;
+    }
+    .venn-bubble.correct-highlight {
+      border-color: var(--accent-green) !important;
+      box-shadow:
+        inset 0 12px 24px rgba(255, 255, 255, 0.95),
+        0 0 0 8px rgba(34, 197, 94, 0.28),
+        0 22px 38px rgba(22, 163, 74, 0.24) !important;
+      animation: correctPulse 0.7s ease;
+    }
+    .venn-bubble.gentle-nudge {
+      animation: gentleWobble 0.55s ease;
+    }
+    @keyframes correctPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      65% { transform: translateX(7px); }
+    }
+
+    /* Etichetta A / B / Oscar */
+    .set-label-badge {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 64px;
+      padding: 6px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      border: 3.5px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.30);
+      white-space: nowrap;
+      z-index: 25;
+    }
+    .bubble-b .set-label-badge {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      box-shadow: 0 6px 14px rgba(109, 40, 217, 0.30);
+    }
+    .bubble-oscar .set-label-badge {
+      background: linear-gradient(135deg, #ff7a8a, #e11d48);
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+      font-size: 1.1rem;
+    }
+
+    .tap-hint-pill {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: var(--accent-teal-dark);
+      border: 2.5px solid var(--accent-teal);
+      padding: 4px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(27, 42, 65, 0.10);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .bubble-b .tap-hint-pill {
+      color: var(--accent-violet-dark);
+      border-color: var(--accent-violet);
+    }
+    .venn-bubble.clickable .tap-hint-pill {
+      opacity: 1;
+    }
+
+    /* GRIGLIA ORDINATA DEGLI ELEMENTI (SUBITIZING FRIENDLY) */
+    .items-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      width: 100%;
+    }
+    .items-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .set-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform 0.25s ease;
+    }
+    .bubble-oscar .set-item {
+      width: 58px;
+      height: 58px;
+    }
+    .set-item svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 8px rgba(27, 42, 65, 0.18));
+      transition: transform 0.25s ease;
+    }
+
+    /* Evidenziazione per elementi senza compagno nei Fili Magici */
+    .set-item.unmatched {
+      animation: unmatchedGlow 1.2s ease-in-out infinite;
+    }
+    .set-item.unmatched::after {
+      content: '★';
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.45);
+      z-index: 4;
+    }
+    @keyframes unmatchedGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.65), 0 0 18px rgba(245, 158, 11, 0.45);
+      }
+      50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.85), 0 0 26px rgba(245, 158, 11, 0.65);
+      }
+    }
+
+    /* Badge numerico sui fili magici */
+    .pair-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid currentColor;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      z-index: 4;
+    }
+    .set-item.paired .pair-badge {
+      display: flex;
+    }
+
+    /* ANIMAZIONE FILI MAGICI SVG */
+    .magic-line {
+      fill: none;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 12 9;
+      opacity: 0;
+      animation: drawMagicLine 0.45s ease forwards;
+      filter: drop-shadow(0 2px 4px rgba(27, 42, 65, 0.18));
+    }
+    .magic-dot {
+      opacity: 0;
+      animation: dotFadeIn 0.35s ease forwards;
+    }
+    @keyframes drawMagicLine {
+      0% { opacity: 0; stroke-dashoffset: 60; }
+      100% { opacity: 0.95; stroke-dashoffset: 0; }
+    }
+    @keyframes dotFadeIn {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* BARRA AZIONI E PULSANTI RISPOSTA */
+    .actions-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding-top: 6px;
+    }
+
+    /* BADGE SIMBOLO MATEMATICO DOPO RISPOSTA CORRETTA */
+    .math-relation-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      padding: 12px 26px;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 4px solid var(--accent-green);
+      box-shadow: 0 12px 28px rgba(27, 42, 65, 0.14);
+      animation: mathBadgePop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .math-relation-banner.visible {
+      display: inline-flex;
+    }
+    @keyframes mathBadgePop {
+      0% { opacity: 0; transform: scale(0.65) translateY(10px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .math-rel-formula {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .math-rel-set {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+    .math-rel-set.is-b {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    }
+    .math-rel-set.is-oscar {
+      background: linear-gradient(135deg, #ff7a8a, #e11d48);
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+    }
+    .math-rel-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(27, 42, 65, 0.20);
+    }
+    .math-rel-label {
+      font-size: 1.32rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+    }
+
+    .math-relation-banner.rel-more {
+      border-color: #22c55e;
+      background: linear-gradient(135deg, #ffffff, #f0fdf4);
+    }
+    .math-relation-banner.rel-more .math-rel-symbol {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+    }
+    .math-relation-banner.rel-more .math-rel-label {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .math-relation-banner.rel-less {
+      border-color: #fb7185;
+      background: linear-gradient(135deg, #ffffff, #fff1f2);
+    }
+    .math-relation-banner.rel-less .math-rel-symbol {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+    }
+    .math-relation-banner.rel-less .math-rel-label {
+      background: #ffe4e6;
+      color: #be123c;
+    }
+
+    .math-relation-banner.rel-equal {
+      border-color: #38bdf8;
+      background: linear-gradient(135deg, #ffffff, #f0f9ff);
+    }
+    .math-relation-banner.rel-equal .math-rel-symbol {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    }
+    .math-relation-banner.rel-equal .math-rel-label {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .math-relation-banner.rel-equipotent {
+      border-color: #a78bfa;
+      background: linear-gradient(135deg, #ffffff, #f5f3ff);
+    }
+    .math-relation-banner.rel-equipotent .math-rel-symbol {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    }
+    .math-relation-banner.rel-equipotent .math-rel-label {
+      background: #ede9fe;
+      color: #5b21b6;
+    }
+
+    .answer-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .ans-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 240px;
+      min-height: 76px;
+      padding: 14px 28px;
+      border-radius: 24px;
+      border: 3.5px solid #ffffff;
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .ans-btn small {
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0.94;
+    }
+    .ans-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .ans-btn:active {
+      transform: translateY(3px);
+    }
+    .ans-btn:focus-visible {
+      outline: 5px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+    .ans-btn.btn-yes {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 7px 0 #15803d, 0 14px 24px rgba(22, 163, 74, 0.25);
+    }
+    .ans-btn.btn-no {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 7px 0 #be123c, 0 14px 24px rgba(225, 29, 72, 0.24);
+    }
+    .ans-btn.btn-equal {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      box-shadow: 0 7px 0 #0369a1, 0 14px 24px rgba(2, 132, 199, 0.25);
+    }
+    .ans-btn.btn-equipotent {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      box-shadow: 0 7px 0 #5b21b6, 0 14px 24px rgba(124, 58, 237, 0.25);
+    }
+    .ans-btn.btn-next {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #451a03;
+      box-shadow: 0 7px 0 #b45309, 0 14px 28px rgba(245, 158, 11, 0.34);
+      font-size: 1.35rem;
+      min-width: 280px;
+      animation: nextBounce 1.4s ease-in-out infinite;
+    }
+    @keyframes nextBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* PULSANTE AIUTO FILI MAGICI */
+    .magic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 12px 26px;
+      border-radius: var(--radius-pill);
+      border: 3px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      color: #92400e;
+      font-family: var(--font-main);
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #f59e0b, 0 10px 20px rgba(245, 158, 11, 0.18);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+    }
+    .magic-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+    }
+    .magic-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #f59e0b;
+    }
+    .magic-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 5px 0 #92400e, 0 10px 22px rgba(217, 119, 6, 0.32);
+    }
+
+    /* ============================================================
+       SCHERMATA FINALE DI FESTA & DIPLOMA DI OSCAR
+       ============================================================ */
+    .final-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf5 60%, #f0fdfa 100%);
+      border: 5px solid #fbbf24;
+      border-radius: 34px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 44px rgba(217, 119, 6, 0.16), inset 0 0 0 6px #fef3c7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .final-top-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .medal-svg {
+      width: 148px;
+      height: 164px;
+      filter: drop-shadow(0 12px 18px rgba(217, 119, 6, 0.28));
+      animation: medalSwing 3.2s ease-in-out infinite;
+    }
+    @keyframes medalSwing {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .diploma-title {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--accent-violet-dark);
+    }
+    .diploma-subtitle {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink-mid);
+      max-width: 640px;
+    }
+    .diploma-name-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2.5px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 12px 20px;
+    }
+    .diploma-name-box label {
+      font-weight: 700;
+      color: #92400e;
+      font-size: 1rem;
+    }
+    .diploma-name-input {
+      border: none;
+      border-bottom: 3px solid var(--accent-teal);
+      font-family: var(--font-main);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+      text-align: center;
+      padding: 4px 12px;
+      min-width: 330px;
+      max-width: 100%;
+      background: transparent;
+      outline: none;
+    }
+    .final-stars-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .final-stars-row svg {
+      width: 34px;
+      height: 34px;
+      fill: url(#goldStarGrad);
+      filter: drop-shadow(0 3px 5px rgba(217, 119, 6, 0.35));
+    }
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       RESPONSIVE LIM / TABLET / SMARTPHONE
+       ============================================================ */
+    @media (max-width: 980px) {
+      .concepts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .sets-stage {
+        gap: 24px;
+      }
+      .venn-bubble {
+        min-height: 270px;
+        padding: 42px 20px 32px;
+      }
+      .set-item {
+        width: 66px;
+        height: 66px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell {
+        padding: 10px 12px 24px;
+      }
+      .top-bar {
+        padding: 10px 12px;
+      }
+      .ctrl-btn {
+        min-height: 44px;
+        padding: 6px 12px;
+        font-size: 0.86rem;
+      }
+      .oscar-dialogue-row {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px;
+      }
+      .oscar-dialogue-row .oscar-stage {
+        width: 132px;
+        height: 132px;
+      }
+      .speech-bubble-wrap {
+        width: 100%;
+      }
+      .speech-bubble-wrap::before {
+        display: none;
+      }
+      .concept-badge {
+        align-self: center;
+      }
+      .sets-stage {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+      }
+      .venn-bubble {
+        width: 100%;
+        max-width: 440px;
+        min-height: 230px;
+      }
+      .set-item {
+        width: 58px;
+        height: 58px;
+      }
+      .concepts-grid {
+        grid-template-columns: 1fr;
+      }
+      .ans-btn {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    /* STAMPA DIPLOMA */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .ambient-ocean,
+      #confetti-canvas,
+      .top-bar,
+      .progress-bar-wrap,
+      .final-actions,
+      #screen-start,
+      #screen-game {
+        display: none !important;
+      }
+      #screen-final {
+        display: flex !important;
+      }
+      .final-card {
+        box-shadow: none !important;
+        border: 5px solid #f59e0b !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================================
+       DEFINIZIONI SVG CONDIVISE (GRADIENTI 3D CLAY / PIXAR & FILTRI)
+       ============================================================ -->
+  <svg style="position:absolute; width:0; height:0; overflow:hidden;" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- STELLA D'ORO 3D -->
+      <linearGradient id="goldStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff3a1" />
+        <stop offset="45%" stop-color="#fbbf24" />
+        <stop offset="100%" stop-color="#d97706" />
+      </linearGradient>
+
+      <!-- OSCAR 3D CLAY GRADIENTS -->
+      <radialGradient id="oscarHeadGrad" cx="35%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#ffb2c1" />
+        <stop offset="35%" stop-color="#e879a9" />
+        <stop offset="72%" stop-color="#a855c7" />
+        <stop offset="100%" stop-color="#6b3096" />
+      </radialGradient>
+      <radialGradient id="oscarBellyGrad" cx="50%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#ffe4ea" />
+        <stop offset="100%" stop-color="#f3b6d4" stop-opacity="0.2" />
+      </radialGradient>
+      <linearGradient id="oscarTentFront" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#f48fb1" />
+        <stop offset="55%" stop-color="#b958cc" />
+        <stop offset="100%" stop-color="#7635a3" />
+      </linearGradient>
+      <linearGradient id="oscarTentBack" x1="20%" y1="0%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#c466ba" />
+        <stop offset="100%" stop-color="#5d2985" />
+      </linearGradient>
+      <radialGradient id="suckerGrad" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fff0f5" />
+        <stop offset="65%" stop-color="#f9bfd4" />
+        <stop offset="100%" stop-color="#d484aa" />
+      </radialGradient>
+      <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff6b8b" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#ff6b8b" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="eyeScleraGrad" cx="42%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="82%" stop-color="#f1f5f9" />
+        <stop offset="100%" stop-color="#cbd5e1" />
+      </radialGradient>
+      <radialGradient id="eyeIrisGrad" cx="40%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="48%" stop-color="#0284c7" />
+        <stop offset="100%" stop-color="#1e3a8a" />
+      </radialGradient>
+      <linearGradient id="hatWhiteGrad" x1="20%" y1="10%" x2="80%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="65%" stop-color="#e2edf8" />
+        <stop offset="100%" stop-color="#b8cde0" />
+      </linearGradient>
+      <linearGradient id="hatNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#335c9c" />
+        <stop offset="55%" stop-color="#1e3a6e" />
+        <stop offset="100%" stop-color="#102145" />
+      </linearGradient>
+      <radialGradient id="joyBubbleGrad" cx="30%" cy="28%" r="70%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+        <stop offset="55%" stop-color="#a5f3fc" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3" />
+      </radialGradient>
+
+      <!-- GRADIENTI 3D PER GLI 8 OGGETTI DIDATTICI -->
+      <!-- 1. Stella marina -->
+      <radialGradient id="objStarfish" cx="35%" cy="30%" r="72%">
+        <stop offset="0%" stop-color="#ffe08a" />
+        <stop offset="45%" stop-color="#ff8c52" />
+        <stop offset="100%" stop-color="#d9483b" />
+      </radialGradient>
+      <!-- 2. Conchiglia -->
+      <radialGradient id="objShell" cx="38%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#fff5eb" />
+        <stop offset="45%" stop-color="#fdb9c8" />
+        <stop offset="100%" stop-color="#e36d91" />
+      </radialGradient>
+      <!-- 3. Pesciolino -->
+      <radialGradient id="objFish" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#7dd3fc" />
+        <stop offset="52%" stop-color="#0ea5e9" />
+        <stop offset="100%" stop-color="#0369a1" />
+      </radialGradient>
+      <linearGradient id="objFishFin" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047" />
+        <stop offset="100%" stop-color="#f97316" />
+      </linearGradient>
+      <!-- 4. Mela -->
+      <radialGradient id="objApple" cx="32%" cy="26%" r="72%">
+        <stop offset="0%" stop-color="#ff99a4" />
+        <stop offset="35%" stop-color="#ef4444" />
+        <stop offset="100%" stop-color="#991b1b" />
+      </radialGradient>
+      <linearGradient id="objLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#86efac" />
+        <stop offset="100%" stop-color="#15803d" />
+      </linearGradient>
+      <!-- 5. Fragola -->
+      <radialGradient id="objStraw" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ff8fa3" />
+        <stop offset="40%" stop-color="#e11d48" />
+        <stop offset="100%" stop-color="#881337" />
+      </radialGradient>
+      <!-- 6. Matita -->
+      <linearGradient id="objPencilBody" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="50%" stop-color="#facc15" />
+        <stop offset="100%" stop-color="#ca8a04" />
+      </linearGradient>
+      <linearGradient id="objPencilEraser" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fbcfe8" />
+        <stop offset="100%" stop-color="#ec4899" />
+      </linearGradient>
+      <!-- 7. Fiore -->
+      <radialGradient id="objPetal" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#f5d0fe" />
+        <stop offset="50%" stop-color="#d946ef" />
+        <stop offset="100%" stop-color="#86198f" />
+      </radialGradient>
+      <radialGradient id="objFlowerCenter" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#fef9c3" />
+        <stop offset="55%" stop-color="#facc15" />
+        <stop offset="100%" stop-color="#d97706" />
+      </radialGradient>
+      <!-- 8. Coccinella -->
+      <radialGradient id="objLadybug" cx="32%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ff8a8a" />
+        <stop offset="40%" stop-color="#dc2626" />
+        <stop offset="100%" stop-color="#7f1d1d" />
+      </radialGradient>
+      <radialGradient id="objDarkHead" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#475569" />
+        <stop offset="100%" stop-color="#0f172a" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- SFONDO MARINO LEGGERO -->
+  <div class="ambient-ocean" id="ambient-ocean" aria-hidden="true"></div>
+
+  <!-- CANVAS CORIANDOLI -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- BARRA SUPERIORE SEMPRE ACCESSIBILE -->
+    <header class="top-bar">
+      <div class="top-left">
+        <div class="brand-chip">
+          <span aria-hidden="true">🐙</span>
+          <span>Oscar il Polpetto</span>
+        </div>
+        <button type="button" class="ctrl-btn btn-restart" id="btn-home" style="display:none;" aria-label="Torna alla schermata iniziale">
+          <span aria-hidden="true">🏠</span>
+          <span>Inizio</span>
+        </button>
+        <button type="button" class="ctrl-btn btn-restart" id="btn-restart" style="display:none;" aria-label="Ricomincia dal livello 1">
+          <span aria-hidden="true">🔄</span>
+          <span>Ricomincia</span>
+        </button>
+      </div>
+
+      <div class="top-right">
+        <button type="button" class="ctrl-btn btn-uppercase" id="toggle-uppercase" aria-pressed="false" title="Trasforma tutto il testo in stampatello maiuscolo">
+          <span class="badge-aa" aria-hidden="true">AA</span>
+          <span>Stampatello</span>
+        </button>
+        <button type="button" class="ctrl-btn active" id="toggle-autovoice" aria-pressed="true" title="Attiva o disattiva la lettura vocale automatica">
+          <span aria-hidden="true">🗣️</span>
+          <span>Voce auto</span>
+        </button>
+        <button type="button" class="ctrl-btn active" id="toggle-sfx" aria-pressed="true" title="Attiva o disattiva i suoni allegri">
+          <span aria-hidden="true">🎵</span>
+          <span>Suoni</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- BARRA AVANZAMENTO STELLINE (IN GIOCO) -->
+    <section class="progress-bar-wrap" id="progress-bar-wrap" aria-label="Avanzamento dei 12 livelli">
+      <div class="level-pill" id="level-counter">Livello 1 di 12</div>
+      <div class="stars-track" id="stars-track"></div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 1: INIZIALE
+         ============================================================ -->
+    <main class="screen active" id="screen-start">
+      <section class="start-hero">
+        <div class="oscar-stage large" id="oscar-start-mount" aria-label="Oscar il Polpetto Matematico animato"></div>
+
+        <div class="hero-text">
+          <div class="hero-tag">✨ Classe 1ª Primaria</div>
+          <h1 class="hero-title">Gli Insiemi con <span>Oscar il Polpetto</span></h1>
+          <div class="hero-speech">
+            <span id="start-welcome-text">Ciao! Sono Oscar il Polpetto Matematico! Scopriamo gli insiemi e confrontiamo le quantità!</span>
+            <button type="button" class="speak-btn" id="btn-speak-start" aria-label="Ascolta il saluto di Oscar">
+              <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <h2 class="concepts-heading">Tocca una scheda per ascoltare Oscar e ricordare i 4 segreti degli insiemi:</h2>
+
+      <section class="concepts-grid" id="concepts-grid" aria-label="Spiegazione dei quattro concetti">
+        <!-- Popolato da JS con i mini-diagrammi SVG 3D -->
+      </section>
+
+      <div class="cta-center">
+        <button type="button" class="btn-primary-big" id="btn-play">
+          <span aria-hidden="true">🚀</span>
+          <span>GIOCA!</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         SCHERMATA 2: GIOCO (12 LIVELLI)
+         ============================================================ -->
+    <main class="screen" id="screen-game">
+      <!-- Oscar + Fumetto Consegna + Altoparlante -->
+      <section class="oscar-dialogue-row">
+        <div class="oscar-stage" id="oscar-game-mount" aria-label="Oscar il Polpetto Matematico"></div>
+
+        <div class="speech-bubble-wrap" id="speech-bubble">
+          <div class="speech-content">
+            <span class="concept-badge" id="level-concept-badge">Più potente</span>
+            <p class="prompt-text" id="prompt-text">Tocca l'insieme più potente!</p>
+            <p class="feedback-subtext" id="feedback-subtext" aria-live="polite"></p>
+          </div>
+          <button type="button" class="speak-btn" id="btn-speak-prompt" aria-label="Ascolta la consegna di Oscar">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Area Insiemi + Overlay Fili Magici -->
+      <section class="playfield-wrapper" id="playfield-wrapper">
+        <svg id="magic-strings-svg" aria-hidden="true"></svg>
+
+        <!-- Insieme di riferimento di Oscar (visibile nei livelli "equipotent-oscar") -->
+        <div class="oscar-ref-container" id="oscar-ref-container">
+          <div class="venn-bubble bubble-oscar" id="bubble-oscar">
+            <div class="set-label-badge">Insieme di Oscar</div>
+            <div class="items-layout" id="items-oscar"></div>
+          </div>
+        </div>
+
+        <!-- Due Grandi Diagrammi di Eulero-Venn A e B -->
+        <div class="sets-stage">
+          <div class="venn-bubble bubble-a" id="bubble-a" role="button" tabindex="0" aria-label="Insieme A">
+            <div class="set-label-badge">Insieme A</div>
+            <div class="items-layout" id="items-a"></div>
+            <div class="tap-hint-pill">Tocca A</div>
+          </div>
+
+          <div class="venn-bubble bubble-b" id="bubble-b" role="button" tabindex="0" aria-label="Insieme B">
+            <div class="set-label-badge">Insieme B</div>
+            <div class="items-layout" id="items-b"></div>
+            <div class="tap-hint-pill">Tocca B</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pulsanti di Risposta + Simbolo Matematico + Aiuto Fili Magici -->
+      <section class="actions-dock">
+        <div class="math-relation-banner" id="math-relation-banner" aria-live="polite"></div>
+
+        <div class="answer-buttons-row" id="answer-buttons-row"></div>
+
+        <button type="button" class="magic-btn" id="btn-magic-strings" aria-pressed="false">
+          <span aria-hidden="true">🪄</span>
+          <span id="magic-btn-label">Aiuto con i fili magici</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         SCHERMATA 3: FESTA FINALE E DIPLOMA DI OSCAR
+         ============================================================ -->
+    <main class="screen" id="screen-final">
+      <section class="final-card">
+        <div class="final-top-visual">
+          <div class="oscar-stage large is-happy" id="oscar-final-mount" aria-label="Oscar esultante per la vittoria"></div>
+
+          <!-- Medaglia 3D di Oscar -->
+          <svg class="medal-svg" viewBox="0 0 160 180" aria-label="Medaglia d'oro di Oscar">
+            <defs>
+              <linearGradient id="ribbonL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="ribbonR" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff7a8a"/>
+                <stop offset="100%" stop-color="#e11d48"/>
+              </linearGradient>
+              <radialGradient id="medalGold" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff8c5"/>
+                <stop offset="45%" stop-color="#fbbf24"/>
+                <stop offset="85%" stop-color="#d97706"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </radialGradient>
+            </defs>
+            <polygon points="48,108 26,172 54,158 72,174 82,112" fill="url(#ribbonL)"/>
+            <polygon points="112,108 134,172 106,158 88,174 78,112" fill="url(#ribbonR)"/>
+            <circle cx="80" cy="74" r="58" fill="url(#medalGold)" stroke="#ffffff" stroke-width="5"/>
+            <circle cx="80" cy="74" r="46" fill="none" stroke="#fef3c7" stroke-width="3" stroke-dasharray="6 4"/>
+            <path d="M80 38 L89.5 57.5 L111 60.5 L95.5 75.5 L99.2 97 L80 86.8 L60.8 97 L64.5 75.5 L49 60.5 L70.5 57.5 Z" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="62" cy="44" rx="18" ry="8" transform="rotate(-24 62 44)" fill="#ffffff" opacity="0.55"/>
+          </svg>
+        </div>
+
+        <h2 class="diploma-title">🎉 Diploma di Oscar il Polpetto! 🎉</h2>
+        <p class="diploma-subtitle">
+          Complimenti! Hai conquistato tutte le 12 stelline d'oro e hai imparato a riconoscere insiemi uguali, equipotenti, più potenti e meno potenti!
+        </p>
+
+        <div class="diploma-name-box">
+          <label for="diploma-name">Diploma per:</label>
+          <input type="text" id="diploma-name" class="diploma-name-input" placeholder="Scrivi il tuo nome o la classe..." />
+        </div>
+
+        <div class="final-stars-row" id="final-stars-row" aria-label="12 stelline d'oro conquistate"></div>
+
+        <div class="final-actions">
+          <button type="button" class="btn-primary-big" id="btn-play-again">
+            <span aria-hidden="true">🔄</span>
+            <span>Gioca ancora</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-print-diploma" style="min-height:60px; font-size:1.08rem; padding:12px 24px;">
+            <span aria-hidden="true">🖨️</span>
+            <span>Stampa Diploma</span>
+          </button>
+          <button type="button" class="ctrl-btn" id="btn-final-home" style="min-height:60px; font-size:1.08rem; padding:12px 24px;">
+            <span aria-hidden="true">🏠</span>
+            <span>Torna all'inizio</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. SVG MASCOTTE OSCAR IL POLPETTO (3D CLAY / PIXAR STYLE)
+         ============================================================ */
+      function createOscarSVG() {
+        return `
+        <svg class="oscar-svg" viewBox="0 0 280 280" role="img" aria-label="Oscar il Polpetto Matematico">
+          <!-- Ombra morbida sotto Oscar -->
+          <ellipse class="oscar-shadow" cx="140" cy="258" rx="68" ry="13" fill="#6b3096" />
+
+          <!-- Bollicine 3D gioiose (salgono alla risposta esatta) -->
+          <g class="oscar-joy-bubbles">
+            <circle class="joy-b joy-b1" cx="46" cy="140" r="11" fill="url(#joyBubbleGrad)" stroke="#ffffff" stroke-width="1.5"/>
+            <circle class="joy-b joy-b2" cx="236" cy="130" r="14" fill="url(#joyBubbleGrad)" stroke="#ffffff" stroke-width="1.5"/>
+            <circle class="joy-b joy-b3" cx="62" cy="96" r="8" fill="url(#joyBubbleGrad)" stroke="#ffffff" stroke-width="1.2"/>
+            <circle class="joy-b joy-b4" cx="222" cy="86" r="9.5" fill="url(#joyBubbleGrad)" stroke="#ffffff" stroke-width="1.2"/>
+            <circle class="joy-b joy-b5" cx="144" cy="46" r="7.5" fill="url(#joyBubbleGrad)" stroke="#ffffff" stroke-width="1.2"/>
+          </g>
+
+          <g class="oscar-body-float">
+            <!-- 4 TENTACOLI POSTERIORI (profondita 3D) -->
+            <g class="tentacle t-b1">
+              <path d="M100 172 C72 192, 42 204, 48 228 C53 244, 74 240, 76 226 C78 214, 92 202, 110 186 Z" fill="url(#oscarTentBack)"/>
+              <ellipse cx="61" cy="229" rx="5.5" ry="3.8" fill="url(#suckerGrad)"/>
+              <ellipse cx="73" cy="215" rx="4.5" ry="3.2" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-b2">
+              <path d="M122 180 C108 210, 96 238, 114 246 C128 252, 134 234, 132 220 C130 206, 134 192, 136 182 Z" fill="url(#oscarTentBack)"/>
+              <ellipse cx="116" cy="238" rx="5" ry="3.5" fill="url(#suckerGrad)"/>
+              <ellipse cx="121" cy="222" rx="4.2" ry="3" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-b3">
+              <path d="M158 180 C172 210, 184 238, 166 246 C152 252, 146 234, 148 220 C150 206, 146 192, 144 182 Z" fill="url(#oscarTentBack)"/>
+              <ellipse cx="164" cy="238" rx="5" ry="3.5" fill="url(#suckerGrad)"/>
+              <ellipse cx="159" cy="222" rx="4.2" ry="3" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-b4">
+              <path d="M180 172 C208 192, 238 204, 232 228 C227 244, 206 240, 204 226 C202 214, 188 202, 170 186 Z" fill="url(#oscarTentBack)"/>
+              <ellipse cx="219" cy="229" rx="5.5" ry="3.8" fill="url(#suckerGrad)"/>
+              <ellipse cx="207" cy="215" rx="4.5" ry="3.2" fill="url(#suckerGrad)"/>
+            </g>
+
+            <!-- TESTA / MANTO PAFFUTO 3D -->
+            <path d="M68 134 C66 76, 102 48, 140 48 C178 48, 214 76, 212 134 C211 174, 184 196, 140 196 C96 196, 69 174, 68 134 Z" fill="url(#oscarHeadGrad)"/>
+
+            <!-- Luce morbida pancia e riflesso lucido Pixar -->
+            <ellipse cx="140" cy="164" rx="52" ry="26" fill="url(#oscarBellyGrad)"/>
+            <ellipse cx="104" cy="84" rx="26" ry="13" transform="rotate(-28 104 84)" fill="#ffffff" opacity="0.48"/>
+            <circle cx="86" cy="104" r="5.5" fill="#ffffff" opacity="0.42"/>
+            <!-- Rim light acquamarina morbido sul bordo inferiore -->
+            <path d="M84 176 Q140 198 196 176" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+            <!-- 4 TENTACOLI ANTERIORI CON VENTOSE 3D -->
+            <g class="tentacle t-f1">
+              <path d="M90 166 C60 174, 26 184, 30 206 C34 224, 56 220, 62 206 C68 194, 84 190, 102 184 Z" fill="url(#oscarTentFront)"/>
+              <path d="M44 192 C58 184, 72 180, 86 174" fill="none" stroke="#ffd1dc" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+              <ellipse cx="44" cy="208" rx="6" ry="4" transform="rotate(-18 44 208)" fill="url(#suckerGrad)"/>
+              <ellipse cx="62" cy="199" rx="5" ry="3.5" transform="rotate(-12 62 199)" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-f2">
+              <path d="M114 184 C94 208, 76 232, 92 246 C106 258, 122 242, 122 224 C122 210, 126 196, 130 188 Z" fill="url(#oscarTentFront)"/>
+              <path d="M108 202 C100 214, 94 226, 94 236" fill="none" stroke="#ffd1dc" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+              <ellipse cx="99" cy="240" rx="5.8" ry="4" transform="rotate(14 99 240)" fill="url(#suckerGrad)"/>
+              <ellipse cx="109" cy="224" rx="5" ry="3.4" transform="rotate(10 109 224)" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-f3">
+              <path d="M166 184 C186 208, 204 232, 188 246 C174 258, 158 242, 158 224 C158 210, 154 196, 150 188 Z" fill="url(#oscarTentFront)"/>
+              <path d="M172 202 C180 214, 186 226, 186 236" fill="none" stroke="#ffd1dc" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+              <ellipse cx="181" cy="240" rx="5.8" ry="4" transform="rotate(-14 181 240)" fill="url(#suckerGrad)"/>
+              <ellipse cx="171" cy="224" rx="5" ry="3.4" transform="rotate(-10 171 224)" fill="url(#suckerGrad)"/>
+            </g>
+            <g class="tentacle t-f4">
+              <path d="M190 166 C220 174, 254 184, 250 206 C246 224, 224 220, 218 206 C212 194, 196 190, 178 184 Z" fill="url(#oscarTentFront)"/>
+              <path d="M236 192 C222 184, 208 180, 194 174" fill="none" stroke="#ffd1dc" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+              <ellipse cx="236" cy="208" rx="6" ry="4" transform="rotate(18 236 208)" fill="url(#suckerGrad)"/>
+              <ellipse cx="218" cy="199" rx="5" ry="3.5" transform="rotate(12 218 199)" fill="url(#suckerGrad)"/>
+            </g>
+
+            <!-- GUANCIOTTE ROSEE 3D -->
+            <ellipse cx="94" cy="148" rx="16" ry="10" fill="url(#cheekGrad)"/>
+            <ellipse cx="186" cy="148" rx="16" ry="10" fill="url(#cheekGrad)"/>
+
+            <!-- OCCHI 3D ESPRESSIVI (NORMALI) -->
+            <g class="oscar-eyes-normal">
+              <!-- Occhio sinistro -->
+              <ellipse cx="114" cy="124" rx="21" ry="24" fill="url(#eyeScleraGrad)" stroke="#7e3f98" stroke-width="2"/>
+              <ellipse cx="117" cy="126" rx="13.5" ry="15.5" fill="url(#eyeIrisGrad)"/>
+              <ellipse cx="118" cy="127" rx="7.5" ry="9" fill="#0f172a"/>
+              <circle cx="112" cy="118" r="5.2" fill="#ffffff"/>
+              <circle cx="123" cy="133" r="2.4" fill="#ffffff" opacity="0.9"/>
+              <ellipse class="oscar-eyelid" cx="114" cy="124" rx="22" ry="25" fill="url(#oscarHeadGrad)"/>
+
+              <!-- Occhio destro -->
+              <ellipse cx="166" cy="124" rx="21" ry="24" fill="url(#eyeScleraGrad)" stroke="#7e3f98" stroke-width="2"/>
+              <ellipse cx="163" cy="126" rx="13.5" ry="15.5" fill="url(#eyeIrisGrad)"/>
+              <ellipse cx="162" cy="127" rx="7.5" ry="9" fill="#0f172a"/>
+              <circle cx="158" cy="118" r="5.2" fill="#ffffff"/>
+              <circle cx="169" cy="133" r="2.4" fill="#ffffff" opacity="0.9"/>
+              <ellipse class="oscar-eyelid" cx="166" cy="124" rx="22" ry="25" fill="url(#oscarHeadGrad)"/>
+            </g>
+
+            <!-- OCCHI FELICI AD ARCO (RISPOSTA ESATTA) -->
+            <g class="oscar-eyes-happy">
+              <path d="M97 128 Q114 106 131 128" fill="none" stroke="#3b1657" stroke-width="6" stroke-linecap="round"/>
+              <path d="M149 128 Q166 106 183 128" fill="none" stroke="#3b1657" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="96" cy="114" r="3" fill="#fde047"/>
+              <circle cx="184" cy="114" r="3" fill="#fde047"/>
+            </g>
+
+            <!-- BOCCHE ESPRESSIVE -->
+            <!-- Idle: tenero sorriso -->
+            <path class="oscar-mouth-idle" d="M126 154 Q140 168 154 154" fill="none" stroke="#4c1d6e" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Talking: boccuccia animata -->
+            <g class="oscar-mouth-talk">
+              <ellipse cx="140" cy="158" rx="11" ry="9.5" fill="#701a52" stroke="#4c1d6e" stroke-width="3"/>
+              <ellipse cx="140" cy="163" rx="6.5" ry="3.8" fill="#fb7185"/>
+            </g>
+
+            <!-- Happy: grande sorriso esultante -->
+            <g class="oscar-mouth-happy">
+              <path d="M122 151 Q140 176 158 151 Z" fill="#701a52" stroke="#4c1d6e" stroke-width="3.2" stroke-linejoin="round"/>
+              <ellipse cx="140" cy="164" rx="9" ry="4.5" fill="#fb7185"/>
+            </g>
+
+            <!-- Encourage: sorriso dolce e incoraggiante -->
+            <path class="oscar-mouth-encourage" d="M127 157 Q141 165 153 155" fill="none" stroke="#4c1d6e" stroke-width="4.2" stroke-linecap="round"/>
+
+            <!-- CAPPELLINO DA CAPITANO 3D -->
+            <g class="oscar-hat">
+              <!-- Corona bianca 3D -->
+              <path d="M98 56 C102 32, 122 24, 144 24 C166 24, 184 34, 186 56 C170 62, 114 62, 98 56 Z" fill="url(#hatWhiteGrad)" stroke="#cbd5e1" stroke-width="1.5"/>
+              <!-- Riflesso sulla corona -->
+              <ellipse cx="132" cy="36" rx="22" ry="7" fill="#ffffff" opacity="0.82"/>
+              <!-- Fascia blu navy -->
+              <path d="M104 54 Q142 63 180 54 L177 67 Q142 75 107 67 Z" fill="url(#hatNavyGrad)"/>
+              <!-- Cordino dorato -->
+              <path d="M108 65 Q142 73 176 65" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Visiera lucida 3D -->
+              <path d="M106 67 Q142 84 180 67 C174 79, 144 88, 112 76 Z" fill="url(#hatNavyGrad)"/>
+              <path d="M118 72 Q142 80 166 72" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <!-- Stellina dorata da capitano -->
+              <path d="M142 40 L145.2 46.8 L152.5 47.8 L147.2 52.8 L148.5 60 L142 56.5 L135.5 60 L136.8 52.8 L131.5 47.8 L138.8 46.8 Z" fill="url(#goldStarGrad)" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
+          </g>
+        </svg>`;
+      }
+
+      /* ============================================================
+         2. LIBRERIA DEGLI 8 OGGETTI DIDATTICI 3D IN SVG
+         ============================================================ */
+      const ITEMS_META = {
+        starfish: { singular: 'stella marina', plural: 'stelle marine' },
+        shell:    { singular: 'conchiglia', plural: 'conchiglie' },
+        fish:     { singular: 'pesciolino', plural: 'pesciolini' },
+        apple:    { singular: 'mela', plural: 'mele' },
+        strawberry: { singular: 'fragola', plural: 'fragole' },
+        pencil:   { singular: 'matita', plural: 'matite' },
+        flower:   { singular: 'fiore', plural: 'fiori' },
+        ladybug:  { singular: 'coccinella', plural: 'coccinelle' }
+      };
+
+      function createObjectSVG(type) {
+        switch (type) {
+          case 'starfish':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 7 C43 7, 47 22, 50 25 C54 27, 70 26, 72 30 C74 34, 60 44, 59 48 C58 52, 65 67, 61 70 C57 73, 44 63, 40 63 C36 63, 23 73, 19 70 C15 67, 22 52, 21 48 C20 44, 6 34, 8 30 C10 26, 26 27, 30 25 C33 22, 37 7, 40 7 Z" fill="url(#objStarfish)" stroke="#b93829" stroke-width="2.2" stroke-linejoin="round"/>
+              <circle cx="40" cy="40" r="5" fill="#fff3c4" opacity="0.85"/>
+              <circle cx="40" cy="24" r="3" fill="#fff3c4" opacity="0.8"/>
+              <circle cx="55" cy="36" r="3" fill="#fff3c4" opacity="0.8"/>
+              <circle cx="25" cy="36" r="3" fill="#fff3c4" opacity="0.8"/>
+              <circle cx="50" cy="54" r="3" fill="#fff3c4" opacity="0.8"/>
+              <circle cx="30" cy="54" r="3" fill="#fff3c4" opacity="0.8"/>
+              <ellipse cx="35" cy="20" rx="4" ry="7" fill="#ffffff" opacity="0.45"/>
+            </svg>`;
+
+          case 'shell':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 12 C60 12, 72 28, 69 47 C67 59, 55 64, 49 66 L52 72 L28 72 L31 66 C25 64, 13 59, 11 47 C8 28, 20 12, 40 12 Z" fill="url(#objShell)" stroke="#c24e74" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M40 14 L40 65 M27 17 L35 65 M53 17 L45 65 M16 29 L31 64 M64 29 L49 64" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.62"/>
+              <ellipse cx="31" cy="26" rx="10" ry="5" transform="rotate(-24 31 26)" fill="#ffffff" opacity="0.65"/>
+            </svg>`;
+
+          case 'fish':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M16 40 L5 24 C10 22, 18 28, 22 35 L22 45 C18 52, 10 58, 5 56 Z" fill="url(#objFishFin)" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M34 22 C40 10, 54 12, 56 24 Z" fill="url(#objFishFin)" stroke="#c2410c" stroke-width="1.8"/>
+              <ellipse cx="45" cy="42" rx="27" ry="20" fill="url(#objFish)" stroke="#075985" stroke-width="2.2"/>
+              <path d="M42 23 C46 34, 46 50, 42 61" fill="none" stroke="#fef08a" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>
+              <ellipse cx="38" cy="31" rx="11" ry="4.5" transform="rotate(-14 38 31)" fill="#ffffff" opacity="0.52"/>
+              <circle cx="58" cy="38" r="6" fill="#ffffff"/>
+              <circle cx="59.5" cy="38" r="3.4" fill="#0f172a"/>
+              <circle cx="58" cy="36.2" r="1.4" fill="#ffffff"/>
+              <path d="M62 48 Q66 50 70 47" fill="none" stroke="#0c4a6e" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>`;
+
+          case 'apple':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 24 C40 16, 44 10, 48 9" fill="none" stroke="#78350f" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M44 18 C52 9, 64 11, 62 20 C56 24, 48 23, 44 18 Z" fill="url(#objLeaf)" stroke="#166534" stroke-width="1.8"/>
+              <path d="M40 24 C29 19, 14 27, 14 44 C14 61, 26 72, 36 70 C39 69, 41 69, 44 70 C54 72, 66 61, 66 44 C66 27, 51 19, 40 24 Z" fill="url(#objApple)" stroke="#991b1b" stroke-width="2.2"/>
+              <ellipse cx="28" cy="36" rx="6.5" ry="12" transform="rotate(-18 28 36)" fill="#ffffff" opacity="0.52"/>
+              <circle cx="25" cy="51" r="2.6" fill="#ffffff" opacity="0.45"/>
+            </svg>`;
+
+          case 'strawberry':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M40 20 C22 20, 15 35, 22 52 C27 64, 35 72, 40 72 C45 72, 53 64, 58 52 C65 35, 58 20, 40 20 Z" fill="url(#objStraw)" stroke="#881337" stroke-width="2.2"/>
+              <path d="M40 10 L46 21 L59 17 L50 26 L56 32 L40 26 L24 32 L30 26 L21 17 L34 21 Z" fill="url(#objLeaf)" stroke="#166534" stroke-width="1.8" stroke-linejoin="round"/>
+              <ellipse cx="29" cy="38" rx="5" ry="10" transform="rotate(-16 29 38)" fill="#ffffff" opacity="0.45"/>
+              <circle cx="32" cy="40" r="2.1" fill="#fde047"/>
+              <circle cx="46" cy="38" r="2.1" fill="#fde047"/>
+              <circle cx="40" cy="48" r="2.1" fill="#fde047"/>
+              <circle cx="31" cy="54" r="2.1" fill="#fde047"/>
+              <circle cx="49" cy="53" r="2.1" fill="#fde047"/>
+              <circle cx="40" cy="62" r="2.1" fill="#fde047"/>
+            </svg>`;
+
+          case 'pencil':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <g transform="rotate(-42 40 40)">
+                <rect x="8" y="30" width="12" height="20" rx="5" fill="url(#objPencilEraser)" stroke="#be185d" stroke-width="2"/>
+                <rect x="18" y="30" width="8" height="20" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
+                <rect x="26" y="30" width="32" height="20" fill="url(#objPencilBody)" stroke="#a16207" stroke-width="2"/>
+                <line x1="26" y1="36.5" x2="58" y2="36.5" stroke="#fef9c3" stroke-width="3" opacity="0.8"/>
+                <line x1="26" y1="44" x2="58" y2="44" stroke="#ca8a04" stroke-width="2" opacity="0.6"/>
+                <polygon points="58,30 74,40 58,50" fill="#fed7aa" stroke="#9a3412" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="67,35.6 74,40 67,44.4" fill="#1e293b"/>
+              </g>
+            </svg>`;
+
+          case 'flower':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="19" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="58" cy="30" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="58" cy="50" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="40" cy="61" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="22" cy="50" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="22" cy="30" r="13" fill="url(#objPetal)" stroke="#86198f" stroke-width="2"/>
+              <circle cx="40" cy="40" r="14" fill="url(#objFlowerCenter)" stroke="#b45309" stroke-width="2.2"/>
+              <ellipse cx="36" cy="35" rx="5" ry="3.2" transform="rotate(-25 36 35)" fill="#ffffff" opacity="0.7"/>
+            </svg>`;
+
+          case 'ladybug':
+            return `<svg viewBox="0 0 80 80" aria-hidden="true">
+              <path d="M33 18 C28 10, 22 10, 20 14 M47 18 C52 10, 58 10, 60 14" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="40" cy="24" r="12" fill="url(#objDarkHead)"/>
+              <circle cx="35.5" cy="21" r="2.2" fill="#ffffff"/>
+              <circle cx="44.5" cy="21" r="2.2" fill="#ffffff"/>
+              <ellipse cx="40" cy="48" rx="23" ry="23" fill="url(#objLadybug)" stroke="#7f1d1d" stroke-width="2.2"/>
+              <line x1="40" y1="26" x2="40" y2="71" stroke="#1e293b" stroke-width="3"/>
+              <circle cx="29" cy="40" r="4.5" fill="#1e293b"/>
+              <circle cx="51" cy="40" r="4.5" fill="#1e293b"/>
+              <circle cx="28" cy="56" r="4.2" fill="#1e293b"/>
+              <circle cx="52" cy="56" r="4.2" fill="#1e293b"/>
+              <ellipse cx="30" cy="36" rx="4.5" ry="9" transform="rotate(-20 30 36)" fill="#ffffff" opacity="0.45"/>
+            </svg>`;
+
+          default:
+            return '';
+        }
+      }
+
+      /* ============================================================
+         3. I 12 LIVELLI PROGRESSIVI (CLASSE 1ª PRIMARIA)
+         ============================================================ */
+      const LEVELS = [
+        {
+          id: 1,
+          type: 'more',
+          badge: 'Insieme più potente',
+          prompt: "Tocca l'insieme più potente, quello che ha più elementi!",
+          setA: { item: 'starfish', count: 4 },
+          setB: { item: 'starfish', count: 2 },
+          correct: 'A',
+          mathRelation: { left: 'A', symbol: '>', right: 'B', label: 'Più potente', theme: 'rel-more' },
+          successMsg: "Complimenti! L'insieme A ha 4 stelle marine e l'insieme B ne ha 2: l'insieme A è più potente dell'insieme B!"
+        },
+        {
+          id: 2,
+          type: 'less',
+          badge: 'Insieme meno potente',
+          prompt: "Tocca l'insieme meno potente, quello che ha meno elementi!",
+          setA: { item: 'fish', count: 2 },
+          setB: { item: 'fish', count: 5 },
+          correct: 'A',
+          mathRelation: { left: 'A', symbol: '<', right: 'B', label: 'Meno potente', theme: 'rel-less' },
+          successMsg: "Fantastico! L'insieme A ha 2 pesciolini e l'insieme B ne ha 5: l'insieme A è meno potente dell'insieme B!"
+        },
+        {
+          id: 3,
+          type: 'equipotent-yn',
+          badge: 'Insiemi equipotenti',
+          prompt: "Questi due insiemi sono equipotenti? Hanno la stessa quantità?",
+          setA: { item: 'apple', count: 3 },
+          setB: { item: 'strawberry', count: 3 },
+          correct: 'YES',
+          mathRelation: { left: 'A', symbol: '≡', right: 'B', label: 'Equipotenti', theme: 'rel-equipotent' },
+          successMsg: "Esatto! 3 mele e 3 fragole hanno la stessa quantità: l'insieme A è equipotente all'insieme B!"
+        },
+        {
+          id: 4,
+          type: 'equal-vs-equipotent',
+          badge: 'Uguale o solo equipotente?',
+          prompt: "Osserva bene! Questi due insiemi sono uguali oppure solo equipotenti?",
+          setA: { item: 'ladybug', count: 3 },
+          setB: { item: 'ladybug', count: 3 },
+          correct: 'EQUAL',
+          mathRelation: { left: 'A', symbol: '=', right: 'B', label: 'Uguali', theme: 'rel-equal' },
+          successMsg: "Super! Hanno la stessa quantità e gli stessi identici elementi, 3 coccinelle: l'insieme A è uguale all'insieme B!"
+        },
+        {
+          id: 5,
+          type: 'equipotent-oscar',
+          badge: 'Equipotente a Oscar',
+          prompt: "Scegli l'insieme equipotente a quello di Oscar! Quale ha la stessa quantità?",
+          oscarSet: { item: 'shell', count: 4 },
+          setA: { item: 'flower', count: 4 },
+          setB: { item: 'flower', count: 6 },
+          correct: 'A',
+          mathRelation: { left: 'Oscar', symbol: '≡', right: 'A', label: 'Equipotenti', theme: 'rel-equipotent' },
+          successMsg: "Evviva! L'insieme di Oscar ha 4 conchiglie e l'insieme A ha 4 fiori: l'insieme A è equipotente all'insieme di Oscar!"
+        },
+        {
+          id: 6,
+          type: 'equal-vs-equipotent',
+          badge: 'Uguale o solo equipotente?',
+          prompt: "Hanno entrambi 4 elementi... ma sono uguali o solo equipotenti?",
+          setA: { item: 'shell', count: 4 },
+          setB: { item: 'starfish', count: 4 },
+          correct: 'EQUIPOTENT',
+          mathRelation: { left: 'A', symbol: '≡', right: 'B', label: 'Equipotenti', theme: 'rel-equipotent' },
+          successMsg: "Benissimo! 4 conchiglie e 4 stelle marine hanno la stessa quantità, ma elementi diversi: l'insieme A è solo equipotente all'insieme B!"
+        },
+        {
+          id: 7,
+          type: 'more',
+          badge: 'Insieme più potente',
+          prompt: "Quale insieme è più potente? Tocca la bolla con più matite!",
+          setA: { item: 'pencil', count: 5 },
+          setB: { item: 'pencil', count: 7 },
+          correct: 'B',
+          mathRelation: { left: 'B', symbol: '>', right: 'A', label: 'Più potente', theme: 'rel-more' },
+          successMsg: "Ottimo lavoro! L'insieme B ha 7 matite e l'insieme A ne ha 5: l'insieme B è più potente dell'insieme A!"
+        },
+        {
+          id: 8,
+          type: 'equipotent-yn',
+          badge: 'Insiemi equipotenti',
+          prompt: "Questi due insiemi sono equipotenti? Conta bene i fiori!",
+          setA: { item: 'flower', count: 6 },
+          setB: { item: 'flower', count: 5 },
+          correct: 'NO',
+          mathRelation: { left: 'A', symbol: '>', right: 'B', label: 'Più potente (non equipotenti)', theme: 'rel-more' },
+          successMsg: "Ottimo lavoro! L'insieme A ha 6 fiori e l'insieme B ne ha 5: non sono equipotenti, perché l'insieme A è più potente dell'insieme B!"
+        },
+        {
+          id: 9,
+          type: 'less',
+          badge: 'Insieme meno potente',
+          prompt: "Tocca l'insieme meno potente, quello con meno fragole!",
+          setA: { item: 'strawberry', count: 8 },
+          setB: { item: 'strawberry', count: 6 },
+          correct: 'B',
+          mathRelation: { left: 'B', symbol: '<', right: 'A', label: 'Meno potente', theme: 'rel-less' },
+          successMsg: "Fantastico! L'insieme B ha 6 fragole e l'insieme A ne ha 8: l'insieme B è meno potente dell'insieme A!"
+        },
+        {
+          id: 10,
+          type: 'equal-vs-equipotent',
+          badge: 'Uguale o solo equipotente?',
+          prompt: "Guarda quantità ed elementi: questi due insiemi sono uguali o solo equipotenti?",
+          setA: { item: 'fish', count: 6 },
+          setB: { item: 'fish', count: 6 },
+          correct: 'EQUAL',
+          mathRelation: { left: 'A', symbol: '=', right: 'B', label: 'Uguali', theme: 'rel-equal' },
+          successMsg: "Perfetto! 6 pesciolini e 6 pesciolini sono identici per quantità e tipo: l'insieme A è uguale all'insieme B!"
+        },
+        {
+          id: 11,
+          type: 'equipotent-oscar',
+          badge: 'Equipotente a Oscar',
+          prompt: "Tocca l'insieme equipotente a quello di Oscar! Usa i fili magici se vuoi!",
+          oscarSet: { item: 'apple', count: 7 },
+          setA: { item: 'ladybug', count: 9 },
+          setB: { item: 'ladybug', count: 7 },
+          correct: 'B',
+          mathRelation: { left: 'Oscar', symbol: '≡', right: 'B', label: 'Equipotenti', theme: 'rel-equipotent' },
+          successMsg: "Meraviglioso! L'insieme di Oscar ha 7 mele e l'insieme B ha 7 coccinelle: l'insieme B è equipotente all'insieme di Oscar!"
+        },
+        {
+          id: 12,
+          type: 'equal-vs-equipotent',
+          badge: 'Ultima sfida!',
+          prompt: "Ultima sfida! Questi due insiemi sono uguali o solo equipotenti?",
+          setA: { item: 'starfish', count: 8 },
+          setB: { item: 'pencil', count: 8 },
+          correct: 'EQUIPOTENT',
+          mathRelation: { left: 'A', symbol: '≡', right: 'B', label: 'Equipotenti', theme: 'rel-equipotent' },
+          successMsg: "Fantastico! 8 stelle marine e 8 matite hanno la stessa quantità ma elementi diversi: l'insieme A è solo equipotente all'insieme B!"
+        }
+      ];
+
+      /* ============================================================
+         4. SCHEDE INTRODUTTIVE DEI 4 CONCETTI (SCHERMATA INIZIALE)
+         ============================================================ */
+      const CONCEPTS_INTRO = [
+        {
+          cls: 'c-uguale',
+          title: 'Uguale',
+          symbol: '=',
+          left: { item: 'starfish', count: 3 },
+          right: { item: 'starfish', count: 3 },
+          desc: 'Stessa quantità e stessi identici elementi!',
+          voice: 'Due insiemi sono uguali quando hanno la stessa quantità e gli stessi identici elementi, come 3 stelle marine e 3 stelle marine.'
+        },
+        {
+          cls: 'c-equipotente',
+          title: 'Equipotente',
+          symbol: '≡',
+          left: { item: 'starfish', count: 3 },
+          right: { item: 'shell', count: 3 },
+          desc: 'Stessa quantità, anche con elementi diversi!',
+          voice: 'Due insiemi sono equipotenti quando hanno la stessa quantità di elementi, anche se gli oggetti sono diversi, come 3 stelle marine e 3 conchiglie.'
+        },
+        {
+          cls: 'c-piu',
+          title: 'Più potente',
+          symbol: '>',
+          left: { item: 'apple', count: 4 },
+          right: { item: 'apple', count: 2 },
+          desc: 'Ha più elementi rispetto all’altro insieme!',
+          voice: 'Un insieme è più potente quando contiene più elementi rispetto all’altro, come 4 mele rispetto a 2 mele.'
+        },
+        {
+          cls: 'c-meno',
+          title: 'Meno potente',
+          symbol: '<',
+          left: { item: 'fish', count: 2 },
+          right: { item: 'fish', count: 4 },
+          desc: 'Ha meno elementi rispetto all’altro insieme!',
+          voice: 'Un insieme è meno potente quando contiene meno elementi rispetto all’altro, come 2 pesciolini rispetto a 4 pesciolini.'
+        }
+      ];
+
+      /* ============================================================
+         5. MOTORE AUDIO SINTETIZZATO (WEB AUDIO API — ZERO FILE)
+         ============================================================ */
+      const SoundEngine = {
+        ctx: null,
+        enabled: true,
+        ensureCtx() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        },
+        playNote(freq, startOffset, duration, type = 'triangle', vol = 0.14) {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime + startOffset;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        },
+        playClick() {
+          const ctx = this.ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(580, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        },
+        playMagic() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notes.forEach((f, i) => this.playNote(f, i * 0.065, 0.28, 'sine', 0.09));
+        },
+        playCorrect() {
+          const melody = [
+            { f: 523.25, t: 0, d: 0.18 },
+            { f: 659.25, t: 0.11, d: 0.18 },
+            { f: 783.99, t: 0.22, d: 0.22 },
+            { f: 1046.5, t: 0.34, d: 0.42 }
+          ];
+          melody.forEach(n => {
+            this.playNote(n.f, n.t, n.d, 'triangle', 0.15);
+            this.playNote(n.f * 2, n.t, n.d * 0.7, 'sine', 0.05);
+          });
+        },
+        playEncourage() {
+          // Suono morbidissimo e caldo, per nulla punitivo
+          this.playNote(392.0, 0, 0.22, 'sine', 0.08);
+          this.playNote(440.0, 0.16, 0.26, 'sine', 0.07);
+        },
+        playFanfare() {
+          const notes = [
+            { f: 523.25, t: 0.00, d: 0.18 },
+            { f: 659.25, t: 0.14, d: 0.18 },
+            { f: 783.99, t: 0.28, d: 0.18 },
+            { f: 1046.5, t: 0.44, d: 0.30 },
+            { f: 783.99, t: 0.68, d: 0.16 },
+            { f: 1046.5, t: 0.84, d: 0.65 }
+          ];
+          notes.forEach(n => {
+            this.playNote(n.f, n.t, n.d, 'triangle', 0.16);
+            this.playNote(n.f * 1.5, n.t, n.d * 0.6, 'sine', 0.05);
+          });
+        }
+      };
+
+      /* ============================================================
+         6. SINTESI VOCALE MASCHILE NATURALE E ESPRESSIVA (it-IT)
+         ============================================================ */
+      const VoiceEngine = {
+        autoEnabled: true,
+        fallbackTimer: null,
+        pauseTimer: null,
+        italianVoice: null,
+        voiceProfile: 'google', // 'male-natural' | 'google' | 'fallback'
+        sessionId: 0,
+
+        maleKeywords: ['diego', 'giuseppe', 'benigno', 'calimero', 'luca', 'marco', 'mattia', 'male', 'uomo'],
+        femalePattern: /\b(elsa|isabella|alice|federica|bianca|fabiola|palmira|imelda|irma|pierina|female|donna)\b/i,
+
+        scoreItalianVoice(v) {
+          if (!v) return -1;
+          const lang = (v.lang || '').toLowerCase();
+          const name = (v.name || '');
+          const nameLower = name.toLowerCase();
+          const isItalian = lang.startsWith('it') || /italiano|italian/i.test(name);
+          if (!isItalian) return -1;
+
+          const isFemale = this.femalePattern.test(name);
+          const isOnlineNatural = /online|natural|neural/i.test(name);
+          const isGoogleIt = /google/i.test(name);
+          // Esclude esplicitamente le voci robotiche locali di Windows (Desktop, Microsoft Cosimo / Elsa senza Online)
+          const isRoboticLocal =
+            /\bdesktop\b/i.test(name) ||
+            (/microsoft\b/i.test(name) && !isOnlineNatural);
+
+          let maleIdx = -1;
+          if (!isFemale) {
+            for (let i = 0; i < this.maleKeywords.length; i++) {
+              const kw = this.maleKeywords[i];
+              if (new RegExp(`\\b${kw}\\b`, 'i').test(nameLower)) {
+                maleIdx = i;
+                break;
+              }
+            }
+          }
+
+          let score = 0;
+          if (!isRoboticLocal && maleIdx !== -1 && isOnlineNatural) {
+            // 1a scelta: voci maschili Online / Natural / Neural (es. Microsoft Diego Online, Microsoft Giuseppe Online)
+            score = 1200 + (this.maleKeywords.length - maleIdx) * 10;
+          } else if (isGoogleIt) {
+            // 2a scelta: Google italiano (voce neurale fluida su Chrome, con timbro adattato al maschile)
+            score = 950;
+          } else if (!isRoboticLocal && maleIdx !== -1) {
+            // 3a scelta: altre voci maschili naturali non-robotiche (es. Luca su macOS/iOS)
+            score = 700 + (this.maleKeywords.length - maleIdx) * 10;
+          } else if (!isRoboticLocal && !isFemale) {
+            // 4a scelta: voce italiana neutra non robotica
+            score = 400;
+          } else if (!isRoboticLocal && isFemale) {
+            // 5a scelta: voce femminile non robotica (solo se non c'è altro)
+            score = 100;
+          } else {
+            // Ultima risorsa assoluta: voci robotiche locali Windows (Desktop / Microsoft Cosimo / Elsa senza Online)
+            score = 5;
+          }
+
+          if (lang === 'it-it' || lang === 'it_it') score += 5;
+          return score;
+        },
+
+        pickBestVoice() {
+          if (!('speechSynthesis' in window)) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          let best = null;
+          let bestScore = -1;
+          for (const v of voices) {
+            const s = this.scoreItalianVoice(v);
+            if (s > bestScore) {
+              bestScore = s;
+              best = v;
+            }
+          }
+          this.italianVoice = best;
+          if (best && /google/i.test(best.name || '')) {
+            this.voiceProfile = 'google';
+          } else if (bestScore >= 1200 || (bestScore >= 700 && bestScore < 950)) {
+            this.voiceProfile = 'male-natural';
+          } else {
+            this.voiceProfile = 'fallback';
+          }
+          return best;
+        },
+
+        init(onVoicesReady = null) {
+          if (!('speechSynthesis' in window)) return;
+          this.pickBestVoice();
+          window.speechSynthesis.onvoiceschanged = () => {
+            this.pickBestVoice();
+            if (typeof onVoicesReady === 'function') onVoicesReady();
+          };
+        },
+
+        splitSentences(text) {
+          const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+          if (!normalized) return [];
+          const matches = normalized.match(/[^.!?]+(?:\.{3}|[.!?]+)?/g);
+          return (matches || [normalized]).map(s => s.trim()).filter(Boolean);
+        },
+
+        stop() {
+          this.sessionId++;
+          clearTimeout(this.fallbackTimer);
+          clearTimeout(this.pauseTimer);
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          setOscarTalking(false);
+          document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        },
+
+        speak(text, triggerBtn = null, options = {}) {
+          this.stop();
+          const sentences = this.splitSentences(text);
+          if (!sentences.length) return;
+
+          const currentSession = this.sessionId;
+          const isAutoplayAttempt = Boolean(options.isAutoplayAttempt);
+
+          // Se è un tentativo di autoplay al caricamento, attiva l'animazione solo quando la voce parte davvero
+          if (!isAutoplayAttempt) {
+            setOscarTalking(true);
+            if (triggerBtn) triggerBtn.classList.add('speaking');
+          }
+
+          const finishAll = () => {
+            if (currentSession !== this.sessionId) return;
+            clearTimeout(this.fallbackTimer);
+            clearTimeout(this.pauseTimer);
+            setOscarTalking(false);
+            if (triggerBtn) triggerBtn.classList.remove('speaking');
+          };
+
+          if (!('speechSynthesis' in window)) {
+            if (!isAutoplayAttempt) this.fallbackTimer = setTimeout(finishAll, 2200);
+            return;
+          }
+
+          if (!this.italianVoice) this.pickBestVoice();
+
+          const speakIndex = (idx) => {
+            if (currentSession !== this.sessionId) return;
+            if (idx >= sentences.length) {
+              finishAll();
+              return;
+            }
+
+            const phrase = sentences[idx];
+            const isQuestion = /\?\s*$/.test(phrase);
+            const isMaleNative = (this.voiceProfile === 'male-natural');
+
+            let settled = false;
+            const proceedNext = () => {
+              if (settled || currentSession !== this.sessionId) return;
+              settled = true;
+              clearTimeout(this.fallbackTimer);
+              if (idx + 1 < sentences.length) {
+                // Piccola pausa naturale di 180ms solo tra frasi distinte
+                this.pauseTimer = setTimeout(() => speakIndex(idx + 1), 180);
+              } else {
+                finishAll();
+              }
+            };
+
+            try {
+              // Lettura intera e fluida della frase in un unico SpeechSynthesisUtterance
+              const utter = new SpeechSynthesisUtterance(phrase);
+              utter.lang = 'it-IT';
+              if (this.italianVoice) utter.voice = this.italianVoice;
+              utter.rate = 0.96;
+
+              if (isMaleNative) {
+                // Voce maschile naturale dedicata (es. Microsoft Diego Online, Microsoft Giuseppe Online)
+                utter.pitch = isQuestion ? 1.12 : 0.98;
+              } else {
+                // Google italiano (Chrome) o fallback: timbro decisamente più profondo e maschile
+                utter.pitch = isQuestion ? 0.88 : 0.72;
+              }
+
+              utter.onstart = () => {
+                if (currentSession !== this.sessionId) return;
+                setOscarTalking(true);
+                if (triggerBtn) triggerBtn.classList.add('speaking');
+                if (idx === 0 && typeof options.onReallyStarted === 'function') {
+                  options.onReallyStarted();
+                }
+              };
+
+              utter.onend = proceedNext;
+              utter.onerror = (evt) => {
+                if (isAutoplayAttempt && evt && (evt.error === 'not-allowed' || evt.error === 'canceled')) {
+                  finishAll();
+                  return;
+                }
+                proceedNext();
+              };
+
+              window.speechSynthesis.speak(utter);
+
+              // Timer di sicurezza per singola frase
+              const approxMs = Math.max(2000, Math.min(8000, phrase.length * 90));
+              this.fallbackTimer = setTimeout(proceedNext, approxMs);
+            } catch (_) {
+              finishAll();
+            }
+          };
+
+          speakIndex(0);
+        }
+      };
+
+      /* ============================================================
+         7. CORIANDOLI FESTOSI (CANVAS LEGGERO)
+         ============================================================ */
+      const Confetti = {
+        canvas: document.getElementById('confetti-canvas'),
+        ctx: null,
+        particles: [],
+        rafId: null,
+        colors: ['#ff6b7a', '#fbbf24', '#22c55e', '#38bdf8', '#a855f7', '#f97316', '#ec4899'],
+
+        init() {
+          this.ctx = this.canvas.getContext('2d');
+          const resize = () => {
+            this.canvas.width = window.innerWidth;
+            this.canvas.height = window.innerHeight;
+          };
+          resize();
+          window.addEventListener('resize', resize);
+        },
+
+        burst(count = 95) {
+          const w = this.canvas.width;
+          const h = this.canvas.height;
+          for (let i = 0; i < count; i++) {
+            this.particles.push({
+              x: w * (0.2 + Math.random() * 0.6),
+              y: h * (0.18 + Math.random() * 0.22),
+              vx: (Math.random() - 0.5) * 14,
+              vy: -5 - Math.random() * 10,
+              size: 7 + Math.random() * 8,
+              color: this.colors[Math.floor(Math.random() * this.colors.length)],
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.25,
+              life: 1,
+              shape: Math.random() > 0.4 ? 'rect' : 'circle'
+            });
+          }
+          if (!this.rafId) this.loop();
+        },
+
+        loop() {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          for (let i = this.particles.length - 1; i >= 0; i--) {
+            const p = this.particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.rot += p.vrot;
+            p.life -= 0.0085;
+            if (p.life <= 0 || p.y > this.canvas.height + 30) {
+              this.particles.splice(i, 1);
+              continue;
+            }
+            this.ctx.save();
+            this.ctx.globalAlpha = Math.max(0, p.life);
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.rot);
+            this.ctx.fillStyle = p.color;
+            if (p.shape === 'rect') {
+              this.ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            } else {
+              this.ctx.beginPath();
+              this.ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+              this.ctx.fill();
+            }
+            this.ctx.restore();
+          }
+          if (this.particles.length > 0) {
+            this.rafId = requestAnimationFrame(() => this.loop());
+          } else {
+            this.rafId = null;
+          }
+        }
+      };
+
+      /* ============================================================
+         8. STATO DI GIOCO E RIFERIMENTI DOM
+         ============================================================ */
+      const state = {
+        screen: 'start',
+        levelIndex: 0,
+        earnedStars: new Array(LEVELS.length).fill(false),
+        levelSolved: false,
+        magicActive: false,
+        oscarMood: 'idle' // 'idle' | 'happy' | 'encourage'
+      };
+
+      const el = {
+        screenStart: document.getElementById('screen-start'),
+        screenGame: document.getElementById('screen-game'),
+        screenFinal: document.getElementById('screen-final'),
+        btnHome: document.getElementById('btn-home'),
+        btnRestart: document.getElementById('btn-restart'),
+        toggleUppercase: document.getElementById('toggle-uppercase'),
+        toggleAutoVoice: document.getElementById('toggle-autovoice'),
+        toggleSfx: document.getElementById('toggle-sfx'),
+        progressWrap: document.getElementById('progress-bar-wrap'),
+        levelCounter: document.getElementById('level-counter'),
+        starsTrack: document.getElementById('stars-track'),
+        oscarStart: document.getElementById('oscar-start-mount'),
+        oscarGame: document.getElementById('oscar-game-mount'),
+        oscarFinal: document.getElementById('oscar-final-mount'),
+        conceptsGrid: document.getElementById('concepts-grid'),
+        btnPlay: document.getElementById('btn-play'),
+        btnSpeakStart: document.getElementById('btn-speak-start'),
+        btnSpeakPrompt: document.getElementById('btn-speak-prompt'),
+        speechBubble: document.getElementById('speech-bubble'),
+        conceptBadge: document.getElementById('level-concept-badge'),
+        promptText: document.getElementById('prompt-text'),
+        feedbackSubtext: document.getElementById('feedback-subtext'),
+        playfieldWrapper: document.getElementById('playfield-wrapper'),
+        magicSvg: document.getElementById('magic-strings-svg'),
+        oscarRefContainer: document.getElementById('oscar-ref-container'),
+        bubbleOscar: document.getElementById('bubble-oscar'),
+        bubbleA: document.getElementById('bubble-a'),
+        bubbleB: document.getElementById('bubble-b'),
+        itemsOscar: document.getElementById('items-oscar'),
+        itemsA: document.getElementById('items-a'),
+        itemsB: document.getElementById('items-b'),
+        mathRelationBanner: document.getElementById('math-relation-banner'),
+        answerButtonsRow: document.getElementById('answer-buttons-row'),
+        btnMagic: document.getElementById('btn-magic-strings'),
+        magicBtnLabel: document.getElementById('magic-btn-label'),
+        finalStarsRow: document.getElementById('final-stars-row'),
+        btnPlayAgain: document.getElementById('btn-play-again'),
+        btnPrintDiploma: document.getElementById('btn-print-diploma'),
+        btnFinalHome: document.getElementById('btn-final-home')
+      };
+
+      /* ============================================================
+         9. CONTROLLO UMORE E ANIMAZIONI DI OSCAR
+         ============================================================ */
+      let moodResetTimer = null;
+
+      function getActiveOscarMount() {
+        if (state.screen === 'start') return el.oscarStart;
+        if (state.screen === 'game') return el.oscarGame;
+        return el.oscarFinal;
+      }
+
+      function setOscarTalking(isTalking) {
+        [el.oscarStart, el.oscarGame, el.oscarFinal].forEach(m => {
+          m.classList.toggle('is-talking', false);
+        });
+        if (isTalking) {
+          const active = getActiveOscarMount();
+          if (state.oscarMood !== 'happy' && state.oscarMood !== 'encourage') {
+            active.classList.add('is-talking');
+          }
+        }
+      }
+
+      function setOscarMood(mood, autoResetMs = 0) {
+        clearTimeout(moodResetTimer);
+        state.oscarMood = mood;
+        el.oscarGame.classList.remove('is-happy', 'is-encourage', 'is-talking');
+        if (mood === 'happy') {
+          el.oscarGame.classList.add('is-happy');
+        } else if (mood === 'encourage') {
+          el.oscarGame.classList.add('is-encourage');
+        }
+        if (autoResetMs > 0) {
+          moodResetTimer = setTimeout(() => {
+            if (state.oscarMood === mood) {
+              setOscarMood('idle');
+            }
+          }, autoResetMs);
+        }
+      }
+
+      /* ============================================================
+         10. COSTRUZIONE ELEMENTI GRAFICI INIZIALI
+         ============================================================ */
+      function buildAmbientBubbles() {
+        const container = document.getElementById('ambient-ocean');
+        const specs = [
+          { left: '6%', size: 32, dur: 16, delay: 0 },
+          { left: '18%', size: 22, dur: 19, delay: -5 },
+          { left: '34%', size: 40, dur: 22, delay: -9 },
+          { left: '54%', size: 26, dur: 17, delay: -3 },
+          { left: '72%', size: 36, dur: 21, delay: -12 },
+          { left: '88%', size: 28, dur: 18, delay: -7 },
+          { left: '94%', size: 18, dur: 15, delay: -2 }
+        ];
+        container.innerHTML = specs.map(b =>
+          `<div class="ambient-bubble" style="left:${b.left};width:${b.size}px;height:${b.size}px;animation-duration:${b.dur}s;animation-delay:${b.delay}s;"></div>`
+        ).join('');
+      }
+
+      function buildConceptCards() {
+        el.conceptsGrid.innerHTML = CONCEPTS_INTRO.map((c, idx) => {
+          const leftIcons = Array.from({ length: c.left.count }, () => createObjectSVG(c.left.item)).join('');
+          const rightIcons = Array.from({ length: c.right.count }, () => createObjectSVG(c.right.item)).join('');
+          return `
+            <button type="button" class="concept-card ${c.cls}" data-concept-idx="${idx}">
+              <div class="concept-title">${c.title}</div>
+              <div class="mini-venn-pair" aria-hidden="true">
+                <div class="mini-bubble">${leftIcons}</div>
+                <span class="mini-symbol">${c.symbol}</span>
+                <div class="mini-bubble b-alt">${rightIcons}</div>
+              </div>
+              <p class="concept-desc">${c.desc}</p>
+              <span class="concept-listen-hint">🔊 Tocca per ascoltare</span>
+            </button>
+          `;
+        }).join('');
+
+        el.conceptsGrid.querySelectorAll('.concept-card').forEach(card => {
+          card.addEventListener('click', () => {
+            SoundEngine.playClick();
+            const c = CONCEPTS_INTRO[Number(card.dataset.conceptIdx)];
+            VoiceEngine.speak(c.voice);
+          });
+        });
+      }
+
+      function buildStarTrack() {
+        const starSvg = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+        el.starsTrack.innerHTML = LEVELS.map((_, idx) =>
+          `<div class="star-slot" data-star="${idx}" title="Livello ${idx + 1}">${starSvg}</div>`
+        ).join('');
+        el.finalStarsRow.innerHTML = LEVELS.map(() => starSvg).join('');
+      }
+
+      function updateProgressUI() {
+        el.levelCounter.textContent = `Livello ${state.levelIndex + 1} di ${LEVELS.length}`;
+        el.starsTrack.querySelectorAll('.star-slot').forEach((slot, idx) => {
+          slot.classList.toggle('earned', state.earnedStars[idx]);
+          slot.classList.toggle('current', idx === state.levelIndex && !state.earnedStars[idx]);
+        });
+      }
+
+      /* ============================================================
+         11. DISPOSIZIONE ORDINATA DEGLI OGGETTI (SUBITIZING 1-9)
+         ============================================================ */
+      function getRowPattern(count) {
+        switch (count) {
+          case 1: return [1];
+          case 2: return [2];
+          case 3: return [2, 1];
+          case 4: return [2, 2];
+          case 5: return [3, 2];
+          case 6: return [3, 3];
+          case 7: return [4, 3];
+          case 8: return [4, 4];
+          case 9: return [3, 3, 3];
+          default: return [count];
+        }
+      }
+
+      function renderSetItems(container, setSpec, setKey) {
+        const rows = getRowPattern(setSpec.count);
+        let itemIdx = 0;
+        container.innerHTML = rows.map(rowLen => {
+          let rowHtml = '<div class="items-row">';
+          for (let i = 0; i < rowLen; i++) {
+            const label = ITEMS_META[setSpec.item] ? ITEMS_META[setSpec.item].singular : setSpec.item;
+            rowHtml += `
+              <div class="set-item" data-set="${setKey}" data-index="${itemIdx}" aria-label="${label} ${itemIdx + 1}">
+                ${createObjectSVG(setSpec.item)}
+                <span class="pair-badge"></span>
+              </div>
+            `;
+            itemIdx++;
+          }
+          rowHtml += '</div>';
+          return rowHtml;
+        }).join('');
+      }
+
+      /* ============================================================
+         12. FILI MAGICI (CORRISPONDENZA BIUNIVOCA DINAMICA)
+         ============================================================ */
+      const MAGIC_COLORS = [
+        '#ef4444', '#f59e0b', '#10b981', '#0ea5e9',
+        '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#6366f1'
+      ];
+
+      function clearMagicStrings() {
+        state.magicActive = false;
+        el.magicSvg.innerHTML = '';
+        el.btnMagic.classList.remove('active');
+        el.btnMagic.setAttribute('aria-pressed', 'false');
+        el.magicBtnLabel.textContent = 'Aiuto con i fili magici';
+        document.querySelectorAll('.set-item').forEach(node => {
+          node.classList.remove('unmatched', 'paired');
+          const badge = node.querySelector('.pair-badge');
+          if (badge) badge.textContent = '';
+        });
+      }
+
+      function getCenterRelative(node, wrapperRect) {
+        const r = node.getBoundingClientRect();
+        return {
+          x: r.left - wrapperRect.left + r.width / 2,
+          y: r.top - wrapperRect.top + r.height / 2
+        };
+      }
+
+      function drawMagicStrings() {
+        if (!state.magicActive) return;
+        const level = LEVELS[state.levelIndex];
+        const wrapperRect = el.playfieldWrapper.getBoundingClientRect();
+        const itemsA = Array.from(el.itemsA.querySelectorAll('.set-item'));
+        const itemsB = Array.from(el.itemsB.querySelectorAll('.set-item'));
+        const itemsOscar = Array.from(el.itemsOscar.querySelectorAll('.set-item'));
+
+        // Pulisci classi precedenti
+        [...itemsA, ...itemsB, ...itemsOscar].forEach(node => {
+          node.classList.remove('unmatched', 'paired');
+          const b = node.querySelector('.pair-badge');
+          if (b) b.textContent = '';
+        });
+
+        let svgContent = '';
+
+        const addCurvedLine = (p1, p2, color, delayMs, arcOffset) => {
+          const midX = (p1.x + p2.x) / 2;
+          const midY = (p1.y + p2.y) / 2 + arcOffset;
+          const d = `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+          svgContent += `
+            <path class="magic-line" d="${d}" stroke="${color}" style="animation-delay:${delayMs}ms" />
+            <circle class="magic-dot" cx="${p1.x.toFixed(1)}" cy="${p1.y.toFixed(1)}" r="5.5" fill="${color}" stroke="#ffffff" stroke-width="2" style="animation-delay:${delayMs}ms" />
+            <circle class="magic-dot" cx="${p2.x.toFixed(1)}" cy="${p2.y.toFixed(1)}" r="5.5" fill="${color}" stroke="#ffffff" stroke-width="2" style="animation-delay:${delayMs}ms" />
+          `;
+        };
+
+        if (level.type === 'equipotent-oscar') {
+          // Collega Oscar <-> A (sinistra) e Oscar <-> B (destra)
+          const pairA = Math.min(itemsOscar.length, itemsA.length);
+          const pairB = Math.min(itemsOscar.length, itemsB.length);
+
+          for (let i = 0; i < pairA; i++) {
+            const p1 = getCenterRelative(itemsOscar[i], wrapperRect);
+            const p2 = getCenterRelative(itemsA[i], wrapperRect);
+            const color = '#0ea5a4';
+            addCurvedLine(p1, p2, color, i * 95, -14 - (i % 3) * 8);
+            itemsA[i].classList.add('paired');
+            const bA = itemsA[i].querySelector('.pair-badge');
+            bA.textContent = i + 1;
+            bA.style.color = color;
+          }
+          for (let i = pairA; i < itemsA.length; i++) {
+            itemsA[i].classList.add('unmatched');
+          }
+
+          for (let i = 0; i < pairB; i++) {
+            const p1 = getCenterRelative(itemsOscar[i], wrapperRect);
+            const p2 = getCenterRelative(itemsB[i], wrapperRect);
+            const color = '#7c5cff';
+            addCurvedLine(p1, p2, color, i * 95 + 60, -14 - (i % 3) * 8);
+            itemsB[i].classList.add('paired');
+            const bB = itemsB[i].querySelector('.pair-badge');
+            bB.textContent = i + 1;
+            bB.style.color = color;
+          }
+          for (let i = pairB; i < itemsB.length; i++) {
+            itemsB[i].classList.add('unmatched');
+          }
+
+          // Evidenzia su Oscar i numeri
+          itemsOscar.forEach((node, idx) => {
+            node.classList.add('paired');
+            const bO = node.querySelector('.pair-badge');
+            bO.textContent = idx + 1;
+            bO.style.color = '#e11d48';
+          });
+        } else {
+          // Collega 1-a-1 gli elementi di A con gli elementi di B
+          const pairCount = Math.min(itemsA.length, itemsB.length);
+          for (let i = 0; i < pairCount; i++) {
+            const p1 = getCenterRelative(itemsA[i], wrapperRect);
+            const p2 = getCenterRelative(itemsB[i], wrapperRect);
+            const color = MAGIC_COLORS[i % MAGIC_COLORS.length];
+            const arc = (i % 2 === 0 ? -36 : 36) + (Math.floor(i / 2) % 2 === 0 ? -8 : 8);
+            addCurvedLine(p1, p2, color, i * 110, arc);
+
+            itemsA[i].classList.add('paired');
+            itemsB[i].classList.add('paired');
+            const bA = itemsA[i].querySelector('.pair-badge');
+            const bB = itemsB[i].querySelector('.pair-badge');
+            bA.textContent = i + 1;
+            bB.textContent = i + 1;
+            bA.style.color = color;
+            bB.style.color = color;
+          }
+          for (let i = pairCount; i < itemsA.length; i++) {
+            itemsA[i].classList.add('unmatched');
+          }
+          for (let i = pairCount; i < itemsB.length; i++) {
+            itemsB[i].classList.add('unmatched');
+          }
+        }
+
+        el.magicSvg.innerHTML = svgContent;
+      }
+
+      function toggleMagicStrings() {
+        if (state.magicActive) {
+          SoundEngine.playClick();
+          clearMagicStrings();
+          return;
+        }
+        SoundEngine.playMagic();
+        state.magicActive = true;
+        el.btnMagic.classList.add('active');
+        el.btnMagic.setAttribute('aria-pressed', 'true');
+        el.magicBtnLabel.textContent = 'Nascondi i fili magici';
+        drawMagicStrings();
+
+        const level = LEVELS[state.levelIndex];
+        let hintText = 'Guarda i fili magici! Ogni filo unisce una coppia. Ci sono elementi rimasti senza compagno?';
+        if (level.type === 'equal-vs-equipotent') {
+          hintText = 'Guarda i fili magici: tutti hanno un compagno! Ora osserva bene: gli oggetti sono identici oppure diversi?';
+        } else if (level.type === 'equipotent-oscar') {
+          hintText = 'Guarda i fili magici dall’insieme di Oscar! In quale insieme non avanza nessun elemento?';
+        }
+        el.feedbackSubtext.className = 'feedback-subtext';
+        el.feedbackSubtext.textContent = hintText;
+        if (VoiceEngine.autoEnabled) {
+          VoiceEngine.speak(hintText);
+        }
+      }
+
+      /* ============================================================
+         13. CARICAMENTO LIVELLO E VALUTAZIONE RISPOSTE
+         ============================================================ */
+      function showScreen(name) {
+        state.screen = name;
+        VoiceEngine.stop();
+        el.screenStart.classList.toggle('active', name === 'start');
+        el.screenGame.classList.toggle('active', name === 'game');
+        el.screenFinal.classList.toggle('active', name === 'final');
+
+        const inGame = name === 'game';
+        el.progressWrap.classList.toggle('visible', inGame);
+        el.btnHome.style.display = inGame ? 'inline-flex' : 'none';
+        el.btnRestart.style.display = inGame ? 'inline-flex' : 'none';
+      }
+
+      function loadLevel(index) {
+        state.levelIndex = index;
+        state.levelSolved = false;
+        clearMagicStrings();
+        setOscarMood('idle');
+        updateProgressUI();
+
+        const level = LEVELS[index];
+        el.conceptBadge.textContent = level.badge;
+        el.promptText.textContent = level.prompt;
+        el.feedbackSubtext.textContent = '';
+        el.feedbackSubtext.className = 'feedback-subtext';
+        el.speechBubble.classList.remove('state-success', 'state-encourage');
+
+        // Reset bolle e badge matematico
+        el.bubbleA.classList.remove('clickable', 'correct-highlight', 'gentle-nudge');
+        el.bubbleB.classList.remove('clickable', 'correct-highlight', 'gentle-nudge');
+        el.mathRelationBanner.className = 'math-relation-banner';
+        el.mathRelationBanner.innerHTML = '';
+
+        // Render oggetti
+        renderSetItems(el.itemsA, level.setA, 'A');
+        renderSetItems(el.itemsB, level.setB, 'B');
+
+        if (level.type === 'equipotent-oscar' && level.oscarSet) {
+          el.oscarRefContainer.classList.add('visible');
+          renderSetItems(el.itemsOscar, level.oscarSet, 'OSCAR');
+        } else {
+          el.oscarRefContainer.classList.remove('visible');
+          el.itemsOscar.innerHTML = '';
+        }
+
+        // Configura modalità interazione
+        const isBubbleChoice = (level.type === 'more' || level.type === 'less' || level.type === 'equipotent-oscar');
+        el.bubbleA.classList.toggle('clickable', isBubbleChoice);
+        el.bubbleB.classList.toggle('clickable', isBubbleChoice);
+        el.bubbleA.setAttribute('tabindex', isBubbleChoice ? '0' : '-1');
+        el.bubbleB.setAttribute('tabindex', isBubbleChoice ? '0' : '-1');
+
+        renderAnswerButtons(level);
+
+        if (VoiceEngine.autoEnabled) {
+          setTimeout(() => {
+            if (state.screen === 'game' && state.levelIndex === index && !state.levelSolved) {
+              VoiceEngine.speak(level.prompt, el.btnSpeakPrompt);
+            }
+          }, 260);
+        }
+      }
+
+      function renderAnswerButtons(level) {
+        el.answerButtonsRow.innerHTML = '';
+
+        if (level.type === 'equipotent-yn') {
+          el.answerButtonsRow.innerHTML = `
+            <button type="button" class="ans-btn btn-yes" data-ans="YES">
+              <span>✓ Sì, equipotenti</span>
+              <small>Hanno la stessa quantità</small>
+            </button>
+            <button type="button" class="ans-btn btn-no" data-ans="NO">
+              <span>✕ No, non equipotenti</span>
+              <small>Hanno quantità diversa</small>
+            </button>
+          `;
+        } else if (level.type === 'equal-vs-equipotent') {
+          el.answerButtonsRow.innerHTML = `
+            <button type="button" class="ans-btn btn-equal" data-ans="EQUAL">
+              <span>⭐ Insiemi uguali</span>
+              <small>Stessa quantità e stessi elementi</small>
+            </button>
+            <button type="button" class="ans-btn btn-equipotent" data-ans="EQUIPOTENT">
+              <span>🌈 Solo equipotenti</span>
+              <small>Stessa quantità, elementi diversi</small>
+            </button>
+          `;
+        }
+
+        el.answerButtonsRow.querySelectorAll('.ans-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleAnswer(btn.dataset.ans, btn));
+        });
+      }
+
+      function handleAnswer(choice, sourceEl) {
+        if (state.levelSolved) return;
+        const level = LEVELS[state.levelIndex];
+
+        if (choice === level.correct) {
+          // RISPOSTA ESATTA!
+          state.levelSolved = true;
+          state.earnedStars[state.levelIndex] = true;
+          updateProgressUI();
+
+          SoundEngine.playCorrect();
+          Confetti.burst(95);
+          setOscarMood('happy');
+
+          el.speechBubble.classList.remove('state-encourage');
+          el.speechBubble.classList.add('state-success');
+          el.feedbackSubtext.className = 'feedback-subtext is-success';
+          el.feedbackSubtext.textContent = level.successMsg;
+
+          // Mostra il grande badge del simbolo matematico corrispondente
+          if (level.mathRelation) {
+            const rel = level.mathRelation;
+            const leftCls = rel.left === 'B' ? 'is-b' : (rel.left === 'Oscar' ? 'is-oscar' : '');
+            const rightCls = rel.right === 'B' ? 'is-b' : (rel.right === 'Oscar' ? 'is-oscar' : '');
+            el.mathRelationBanner.className = `math-relation-banner visible ${rel.theme}`;
+            el.mathRelationBanner.innerHTML = `
+              <div class="math-rel-formula">
+                <span class="math-rel-set ${leftCls}">${rel.left}</span>
+                <span class="math-rel-symbol" aria-label="${rel.label}">${rel.symbol}</span>
+                <span class="math-rel-set ${rightCls}">${rel.right}</span>
+              </div>
+              <span class="math-rel-label">${rel.label}</span>
+            `;
+          }
+
+          if (choice === 'A') el.bubbleA.classList.add('correct-highlight');
+          if (choice === 'B') el.bubbleB.classList.add('correct-highlight');
+          if (choice === 'YES' || choice === 'EQUAL' || choice === 'EQUIPOTENT') {
+            el.bubbleA.classList.add('correct-highlight');
+            el.bubbleB.classList.add('correct-highlight');
+          }
+
+          el.bubbleA.classList.remove('clickable');
+          el.bubbleB.classList.remove('clickable');
+
+          const isLast = state.levelIndex === LEVELS.length - 1;
+          el.answerButtonsRow.innerHTML = `
+            <button type="button" class="ans-btn btn-next" id="btn-next-level">
+              <span>${isLast ? '🏆 Vai al Diploma di Oscar!' : 'Prossimo livello ➜'}</span>
+            </button>
+          `;
+          document.getElementById('btn-next-level').addEventListener('click', () => {
+            SoundEngine.playClick();
+            if (isLast) {
+              openFinalScreen();
+            } else {
+              loadLevel(state.levelIndex + 1);
+            }
+          });
+
+          if (VoiceEngine.autoEnabled) {
+            VoiceEngine.speak(level.successMsg);
+          }
+        } else {
+          // RISPOSTA ERRATA — FEEDBACK POSITIVO E INCORAGGIANTE
+          SoundEngine.playEncourage();
+          setOscarMood('encourage', 3200);
+
+          const encourageMsg = 'Quasi! Contiamo insieme o usa i fili magici!';
+          el.speechBubble.classList.remove('state-success');
+          el.speechBubble.classList.add('state-encourage');
+          el.feedbackSubtext.className = 'feedback-subtext is-encourage';
+          el.feedbackSubtext.textContent = encourageMsg;
+
+          if (sourceEl) {
+            sourceEl.classList.remove('gentle-nudge');
+            void sourceEl.offsetWidth;
+            sourceEl.classList.add('gentle-nudge');
+          }
+
+          if (VoiceEngine.autoEnabled) {
+            VoiceEngine.speak(encourageMsg);
+          }
+        }
+      }
+
+      function openFinalScreen() {
+        showScreen('final');
+        SoundEngine.playFanfare();
+        Confetti.burst(150);
+        setTimeout(() => Confetti.burst(90), 550);
+
+        const celebrationText = 'Evviva! Hai conquistato tutte le 12 stelline d’oro! Ecco il Diploma speciale di Oscar il Polpetto!';
+        if (VoiceEngine.autoEnabled) {
+          setTimeout(() => VoiceEngine.speak(celebrationText), 300);
+        }
+      }
+
+      function startNewGame() {
+        SoundEngine.playClick();
+        state.earnedStars = new Array(LEVELS.length).fill(false);
+        showScreen('game');
+        loadLevel(0);
+      }
+
+      /* ============================================================
+         14. COLLEGAMENTO EVENTI & AVVIO
+         ============================================================ */
+      function bindEvents() {
+        // Avvio gioco
+        el.btnPlay.addEventListener('click', startNewGame);
+        el.btnPlayAgain.addEventListener('click', startNewGame);
+        el.btnRestart.addEventListener('click', startNewGame);
+
+        el.btnHome.addEventListener('click', () => {
+          SoundEngine.playClick();
+          showScreen('start');
+        });
+        el.btnFinalHome.addEventListener('click', () => {
+          SoundEngine.playClick();
+          showScreen('start');
+        });
+        el.btnPrintDiploma.addEventListener('click', () => {
+          SoundEngine.playClick();
+          window.print();
+        });
+
+        // Altoparlanti
+        el.btnSpeakStart.addEventListener('click', () => {
+          welcomeHasPlayed = true;
+          VoiceEngine.speak(document.getElementById('start-welcome-text').textContent, el.btnSpeakStart);
+        });
+        el.btnSpeakPrompt.addEventListener('click', () => {
+          const level = LEVELS[state.levelIndex];
+          const textToRead = state.levelSolved ? level.successMsg : level.prompt;
+          VoiceEngine.speak(textToRead, el.btnSpeakPrompt);
+        });
+
+        // Click / Tastiera sulle bolle A e B
+        const onBubbleSelect = (which, bubbleEl) => {
+          if (!bubbleEl.classList.contains('clickable') || state.levelSolved) return;
+          handleAnswer(which, bubbleEl);
+        };
+        el.bubbleA.addEventListener('click', () => onBubbleSelect('A', el.bubbleA));
+        el.bubbleB.addEventListener('click', () => onBubbleSelect('B', el.bubbleB));
+        el.bubbleA.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onBubbleSelect('A', el.bubbleA); }
+        });
+        el.bubbleB.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onBubbleSelect('B', el.bubbleB); }
+        });
+
+        // Aiuto Fili Magici
+        el.btnMagic.addEventListener('click', toggleMagicStrings);
+
+        // Interruttore STAMPATELLO MAIUSCOLO
+        el.toggleUppercase.addEventListener('click', () => {
+          SoundEngine.playClick();
+          const isUpper = document.body.classList.toggle('uppercase-mode');
+          el.toggleUppercase.classList.toggle('active', isUpper);
+          el.toggleUppercase.setAttribute('aria-pressed', String(isUpper));
+        });
+
+        // Interruttore Voce Automatica
+        el.toggleAutoVoice.addEventListener('click', () => {
+          SoundEngine.playClick();
+          VoiceEngine.autoEnabled = !VoiceEngine.autoEnabled;
+          el.toggleAutoVoice.classList.toggle('active', VoiceEngine.autoEnabled);
+          el.toggleAutoVoice.setAttribute('aria-pressed', String(VoiceEngine.autoEnabled));
+          if (!VoiceEngine.autoEnabled) VoiceEngine.stop();
+        });
+
+        // Interruttore Suoni
+        el.toggleSfx.addEventListener('click', () => {
+          SoundEngine.enabled = !SoundEngine.enabled;
+          el.toggleSfx.classList.toggle('active', SoundEngine.enabled);
+          el.toggleSfx.setAttribute('aria-pressed', String(SoundEngine.enabled));
+          if (SoundEngine.enabled) SoundEngine.playClick();
+        });
+
+        // Ricalcola fili magici al ridimensionamento (LIM / rotazione tablet)
+        window.addEventListener('resize', () => {
+          if (state.magicActive && state.screen === 'game') {
+            requestAnimationFrame(drawMagicStrings);
+          }
+        });
+      }
+
+      // LETTURA AUTOMATICA DEL SALUTO INIZIALE (LOAD + VOICESCHANGED + PRIMO TOC/CLIC)
+      let welcomeHasPlayed = false;
+      function playWelcomeGreeting(fromAutoplay = false) {
+        if (welcomeHasPlayed || state.screen !== 'start' || !VoiceEngine.autoEnabled) return;
+        const welcomeText = document.getElementById('start-welcome-text').textContent;
+        VoiceEngine.speak(welcomeText, el.btnSpeakStart, {
+          isAutoplayAttempt: fromAutoplay,
+          onReallyStarted: () => {
+            welcomeHasPlayed = true;
+          }
+        });
+      }
+
+      const handleFirstUserGesture = (evt) => {
+        if (welcomeHasPlayed) return;
+        if (state.screen !== 'start' || !VoiceEngine.autoEnabled) return;
+        const target = evt && evt.target;
+        // Se il primo clic è su un pulsante che avvia già un'azione o una voce dedicata, non sovrapporre il saluto
+        if (target && target.closest && target.closest('#btn-play, .concept-card, #btn-speak-start, #toggle-autovoice')) {
+          welcomeHasPlayed = true;
+          return;
+        }
+        welcomeHasPlayed = true;
+        VoiceEngine.speak(document.getElementById('start-welcome-text').textContent, el.btnSpeakStart);
+      };
+
+      document.addEventListener('pointerdown', handleFirstUserGesture, { passive: true });
+      document.addEventListener('keydown', handleFirstUserGesture, { passive: true });
+
+      // INIZIALIZZAZIONE
+      el.oscarStart.innerHTML = createOscarSVG();
+      el.oscarGame.innerHTML = createOscarSVG();
+      el.oscarFinal.innerHTML = createOscarSVG();
+      buildAmbientBubbles();
+      buildConceptCards();
+      buildStarTrack();
+      VoiceEngine.init(() => {
+        if (!welcomeHasPlayed && state.screen === 'start') {
+          playWelcomeGreeting(true);
+        }
+      });
+      Confetti.init();
+      bindEvents();
+
+      window.addEventListener('load', () => {
+        setTimeout(() => playWelcomeGreeting(true), 250);
+      });
+    })();
+  </script>
+</body>
+</html>
